@@ -16,6 +16,10 @@ on:
       - '*'
       - "!l10n_*"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
 jobs:
   assets_artifact_build:
     name: Build assets artifact

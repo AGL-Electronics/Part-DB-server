@@ -13,6 +13,10 @@ on:
       - '*'
       - "!l10n_*"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
 jobs:
   phpunit:
     name: PHPUnit and coverage Test (PHP ${{ matrix.php-versions }}, ${{ matrix.db-type }})
@@ -32,6 +36,8 @@ jobs:
       DB_TYPE: ${{ matrix.db-type }}
       CHECK_FOR_UPDATES: false  # Disable update checks for tests
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      # Only collect coverage in a few jobs, as it slows down the test run considerably
+      COLLECT_COVERAGE: ${{ matrix.php-versions == '8.5' && matrix.db-type != 'postgres' }}
 
     steps:
       - name: Checkout
@@ -119,11 +125,16 @@ jobs:
       - name: Load fixtures
         run: php bin/console --env test partdb:fixtures:load -n
 
-      - name: Run PHPunit and generate coverage
-        run: ./bin/phpunit --coverage-clover=coverage.xml
+      - name: Run PHPunit
+        run: |
+          if [ "$COLLECT_COVERAGE" = "true" ]; then
+            ./bin/phpunit --coverage-clover=coverage.xml
+          else
+            ./bin/phpunit
+          fi
 
       - name: Upload coverage
-        if: github.event_name != 'pull_request' && env.CODECOV_TOKEN != ''
+        if: github.event_name != 'pull_request' && env.COLLECT_COVERAGE == 'true' && env.CODECOV_TOKEN != ''
         uses: codecov/codecov-action@v7
         with:
           env_vars: PHP_VERSION,DB_TYPE
