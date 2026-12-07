@@ -25,6 +25,9 @@
                 {% include "label_system/labels/label_page_qr_beside.html.twig" %}
             {% elseif options.barcodeType.is2D() and 'label-layout-stacked' in options.additionalCss %}
                 {% include "label_system/labels/label_page_qr_stacked.html.twig" %}
+            {% elseif options.barcodeSize is not null %}
+                {# The size can only be applied with the newer layout. Without a size, we keep the legacy layouts, so existing labels do not change #}
+                {% include "label_system/labels/label_page_barcode.html.twig" %}
             {% elseif options.barcodeType.is2D() %}
                 {% include "label_system/labels/label_page_qr.html.twig" %}
             {% elseif options.barcodeType.is1D() %}
