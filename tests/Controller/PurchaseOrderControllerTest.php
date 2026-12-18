@@ -179,6 +179,48 @@ final class PurchaseOrderControllerTest extends WebTestCase
         self::assertCount(0, $crawler->filter('a[href*="/part/'.$part->getID().'/"]'));
     }
 
+    public function testAddingAPartKeepsExistingQuantitiesAndCalculatesOnlyTheNewLine(): void
+    {
+        $client = $this->client();
+        $existing = $this->partWithSingleLot($client, 2.0);
+        $existing['part']->setMinAmount(1);
+        $added = $this->partWithSingleLot($client, 1.0);
+        $added['part']->setMinAmount(1);
+        $this->em($client)->flush();
+
+        $name = 'Keep-qty-'.bin2hex(random_bytes(3));
+        $orderId = $this->createOrderWithParts($client, $name, [$existing['part']]);
+        $crawler = $client->getCrawler();
+        self::assertCount(1, $crawler->filter('form[data-order-add-part]'));
+        $lineId = $this->lineIdForPart($crawler, (int) $existing['part']->getID());
+
+        $client->request('POST', '/en/orders/'.$orderId, [
+            '_token' => $this->formToken($crawler, '#/orders/'.$orderId.'$#'),
+            'name' => $name,
+            'lines' => [$lineId => ['target' => '5', 'quantity' => '2']],
+        ]);
+        self::assertResponseRedirects();
+        $crawler = $client->followRedirect();
+
+        $client->request('POST', '/en/orders/'.$orderId.'/lines', [
+            '_token' => $this->formToken($crawler, '#/orders/'.$orderId.'/lines$#'),
+            'name' => $name,
+            'add_part' => (string) $added['part']->getID(),
+            'lines' => [$lineId => ['target' => '5', 'quantity' => '2']],
+        ]);
+        self::assertResponseRedirects();
+        $crawler = $client->followRedirect();
+
+        $kept = $crawler->filter('input[name="lines['.$lineId.'][quantity]"]');
+        self::assertSame('2', $kept->attr('value'));
+
+        $newLineId = $this->lineIdForPart($crawler, (int) $added['part']->getID());
+        $newQuantity = $crawler->filter('input[name="lines['.$newLineId.'][quantity]"]');
+        self::assertSame('4', $newQuantity->attr('value'));
+        $newTarget = $crawler->filter('input[name="lines['.$newLineId.'][target]"]');
+        self::assertSame('5', $newTarget->attr('value'));
+    }
+
     public function testExternalOrderLineCanBeTurnedIntoADatabasePart(): void
     {
         $client = $this->client();
