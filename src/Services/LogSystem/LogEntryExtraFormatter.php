@@ -41,6 +41,7 @@ use App\Entity\LogSystem\UserLogoutLogEntry;
 use App\Entity\LogSystem\UserNotAllowedLogEntry;
 use App\Entity\Parts\PartLot;
 use App\Services\ElementTypeNameGenerator;
+use App\Services\EntitySystem\EntityConfigRegistry;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -51,8 +52,11 @@ class LogEntryExtraFormatter
     protected const CONSOLE_SEARCH = ['<i class="fas fa-long-arrow-alt-right"></i>', '<i>', '</i>', '<b>', '</b>'];
     protected const CONSOLE_REPLACE = ['→', '<info>', '</info>', '<error>', '</error>'];
 
-    public function __construct(protected TranslatorInterface $translator, protected ElementTypeNameGenerator $elementTypeNameGenerator)
-    {
+    public function __construct(
+        protected TranslatorInterface $translator,
+        protected ElementTypeNameGenerator $elementTypeNameGenerator,
+        private readonly EntityConfigRegistry $entityConfigRegistry,
+    ) {
     }
 
     /**
@@ -169,7 +173,7 @@ class LogEntryExtraFormatter
         if ($context instanceof CollectionElementDeleted) {
             $array['log.collection_deleted.deleted'] = sprintf(
                 '%s: %s (%s)',
-                $this->elementTypeNameGenerator->getLocalizedTypeLabel($context->getDeletedElementClass()),
+                $this->elementTypeNameGenerator->getLocalizedTypeLabel($context->getDeletedElementClass($this->entityConfigRegistry)),
                 htmlspecialchars($context->getOldName() ?? (string) $context->getDeletedElementID()),
                 htmlspecialchars($context->getCollectionName())
             );

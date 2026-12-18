@@ -54,6 +54,7 @@ use App\Services\LabelSystem\BpacPrintJobFactory;
 use App\Services\LabelSystem\LabelGenerator;
 use App\Services\LabelSystem\PtouchCsvExporter;
 use App\Services\Misc\RangeParser;
+use App\Settings\LabelSystem\PrintAgentSettings;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
@@ -71,6 +72,7 @@ class LabelController extends AbstractController
         private readonly ValidatorInterface $validator,
         private readonly PtouchCsvExporter $ptouchCsvExporter,
         private readonly BpacPrintJobFactory $bpacPrintJobFactory,
+        private readonly PrintAgentSettings $printAgentSettings,
     )
     {
     }
@@ -359,6 +361,21 @@ class LabelController extends AbstractController
         );
 
         return $response;
+    }
+
+    /**
+     * Connects this browser to a local print agent (stored in the browser only, see docs/usage/labels.md).
+     */
+    #[Route(path: '/agent', name: 'label_agent')]
+    public function agent(): Response
+    {
+        if (!$this->printAgentSettings->localPrintAgentEnabled) {
+            throw $this->createNotFoundException('The print agent feature is not enabled on this instance.');
+        }
+
+        $this->denyAccessUnlessGranted('@labels.create_labels');
+
+        return $this->render('label_system/agent.html.twig');
     }
 
     protected function getLabelName(AbstractDBElement $element, ?LabelProfile $profile = null): string
