@@ -219,15 +219,25 @@ final class PurchaseOrderController extends AbstractController
         $this->denyAccessUnlessGranted('@parts.edit');
         $this->assertCsrf($request, 'purchase_order_add_part_'.$order->getId());
 
+        // Adding a part reloads the order page. Keep the quantities already on
+        // that page so only the new line is calculated from stock.
+        if ($request->request->has('name') && !$this->applyName($order, $request)) {
+            return $this->redirectToRoute('purchase_order_show', ['id' => $order->getId()]);
+        }
+        if ($request->request->has('lines')) {
+            $this->updateLines($request, $order);
+        }
+
         if ($this->intField($request, 'add_part') <= 0) {
+            $this->entityManager->flush();
             $this->addFlash('error', 'purchase_order.no_parts');
 
             return $this->redirectToRoute('purchase_order_show', ['id' => $order->getId()]);
         }
 
         $line = $this->addPostedPart($request, $order);
+        $this->entityManager->flush();
         if ($line instanceof PurchaseOrderLine) {
-            $this->entityManager->flush();
             $this->orderActivity->added($order, [$line]);
             $this->addFlash('success', 'purchase_order.part_added');
         }
