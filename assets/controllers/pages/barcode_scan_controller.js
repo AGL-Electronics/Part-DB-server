@@ -117,6 +117,13 @@ export default class extends Controller {
         //Trigger nonprintable char input controller to update the hidden input value
         input.dispatchEvent(new Event('input', { bubbles: true }));
 
+        // Pause so the same label is not submitted again while the page is leaving.
+        try {
+            this._scanner?.pause?.(true);
+        } catch {
+            // ignore
+        }
+
         //Submit form
         document.getElementById('scan_dialog_form').requestSubmit();
     }

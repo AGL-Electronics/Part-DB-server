@@ -174,15 +174,17 @@ final class BarcodeScanHelper
 
     private function parseUserDefinedBarcode(string $input): ?LocalBarcodeScanResult
     {
-        $lot_repo = $this->entityManager->getRepository(PartLot::class);
-        //Find only the first result
-        $results = $lot_repo->findBy(['user_barcode' => $input], limit: 1);
+        $lot = $this->entityManager->getRepository(PartLot::class)
+            ->createQueryBuilder('lot')
+            ->where('LOWER(lot.user_barcode) = LOWER(:input)')
+            ->setParameter('input', $input)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
 
-        if (count($results) === 0) {
+        if (!$lot instanceof PartLot) {
             return null;
         }
-        //We found a part, so use it to create the result
-        $lot = $results[0];
 
         return new LocalBarcodeScanResult(
             target_type: LabelSupportedElement::PART_LOT,
@@ -193,15 +195,17 @@ final class BarcodeScanHelper
 
     private function parseIPNBarcode(string $input): ?LocalBarcodeScanResult
     {
-        $part_repo = $this->entityManager->getRepository(Part::class);
-        //Find only the first result
-        $results = $part_repo->findBy(['ipn' => $input], limit: 1);
+        $part = $this->entityManager->getRepository(Part::class)
+            ->createQueryBuilder('part')
+            ->where('LOWER(part.ipn) = LOWER(:input)')
+            ->setParameter('input', $input)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
 
-        if (count($results) === 0) {
+        if (!$part instanceof Part) {
             return null;
         }
-        //We found a part, so use it to create the result
-        $part = $results[0];
 
         return new LocalBarcodeScanResult(
             target_type: LabelSupportedElement::PART,
@@ -226,17 +230,22 @@ final class BarcodeScanHelper
         $input = str_replace('ß', '-', $input);
 
         //Extract parts from QR code's URL
-        if (preg_match('#^https?://.*/scan/(\w+)/(\d+)/?$#', $input, $matches)) {
+        if (preg_match('#^https?://.*/scan/(\w+)/(\d+)/?$#i', $input, $matches)) {
+            $type = strtolower($matches[1]);
+            if (!isset(self::QR_TYPE_MAP[$type])) {
+                throw new InvalidArgumentException('Unknown type '.$type);
+            }
+
             return new LocalBarcodeScanResult(
-                target_type:  self::QR_TYPE_MAP[strtolower($matches[1])],
+                target_type:  self::QR_TYPE_MAP[$type],
                 target_id: (int) $matches[2],
                 source_type: BarcodeSourceType::INTERNAL
             );
         }
 
         //New Code39 barcode use L0001 format
-        if (preg_match('#^([A-Z])(\d{4,})$#', $input, $matches)) {
-            $prefix = $matches[1];
+        if (preg_match('#^([A-Za-z])(\d{4,})$#', $input, $matches)) {
+            $prefix = strtoupper($matches[1]);
             $id = (int) $matches[2];
 
             if (!isset(self::PREFIX_TYPE_MAP[$prefix])) {
@@ -251,8 +260,8 @@ final class BarcodeScanHelper
         }
 
         //During development the L-000001 format was used
-        if (preg_match('#^(\w)-(\d{6,})$#', $input, $matches)) {
-            $prefix = $matches[1];
+        if (preg_match('#^([A-Za-z])-(\d{6,})$#', $input, $matches)) {
+            $prefix = strtoupper($matches[1]);
             $id = (int) $matches[2];
 
             if (!isset(self::PREFIX_TYPE_MAP[$prefix])) {
@@ -267,7 +276,7 @@ final class BarcodeScanHelper
         }
 
         //Legacy Part-DB location labels used $L00336 format
-        if (preg_match('#^\$L(\d{5,})$#', $input, $matches)) {
+        if (preg_match('#^\$[Ll](\d{5,})$#', $input, $matches)) {
             return new LocalBarcodeScanResult(
                 target_type: LabelSupportedElement::STORELOCATION,
                 target_id: (int) $matches[1],

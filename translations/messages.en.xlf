@@ -2447,6 +2447,12 @@ If you have done this incorrectly or if a computer is no longer trusted, you can
         <target>Scanner</target>
       </segment>
     </unit>
+    <unit id="navbar.stock_count" name="navbar.stock_count">
+      <segment state="translated">
+        <source>navbar.stock_count</source>
+        <target>Stock count</target>
+      </segment>
+    </unit>
     <unit id="navbar.create_from_provider" name="navbar.create_from_provider">
       <segment state="translated">
         <source>navbar.create_from_provider</source>
@@ -10395,6 +10401,24 @@ Please note, that you can not impersonate a disabled user. If you try you will g
       <segment state="translated">
         <source>label_scanner.stocktake.comment</source>
         <target>Stock count via scanner</target>
+      </segment>
+    </unit>
+    <unit id="label_scanner.stocktake.hint" name="label_scanner.stocktake.hint">
+      <segment state="translated">
+        <source>label_scanner.stocktake.hint</source>
+        <target>Scan a part or lot label, enter how many are left, then scan the next one.</target>
+      </segment>
+    </unit>
+    <unit id="label_scanner.stocktake.scan_another" name="label_scanner.stocktake.scan_another">
+      <segment state="translated">
+        <source>label_scanner.stocktake.scan_another</source>
+        <target>Scan another</target>
+      </segment>
+    </unit>
+    <unit id="label_scanner.stocktake.need_part" name="label_scanner.stocktake.need_part">
+      <segment state="translated">
+        <source>label_scanner.stocktake.need_part</source>
+        <target>Scan a part or lot label to count stock.</target>
       </segment>
     </unit>
     <unit id="k5Gvkgp" name="label_scanner.decoded_info.title">

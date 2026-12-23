@@ -80,6 +80,12 @@ final class BarcodeScanHelperTest extends WebTestCase
             'L123456'];
         yield [new LocalBarcodeScanResult(LabelSupportedElement::PART, 2, BarcodeSourceType::INTERNAL),
             'P0002'];
+        yield [new LocalBarcodeScanResult(LabelSupportedElement::PART, 2, BarcodeSourceType::INTERNAL),
+            'p0002'];
+        yield [new LocalBarcodeScanResult(LabelSupportedElement::PART_LOT, 1, BarcodeSourceType::INTERNAL),
+            'l0001'];
+        yield [new LocalBarcodeScanResult(LabelSupportedElement::STORELOCATION, 1, BarcodeSourceType::INTERNAL),
+            's0001'];
 
         //Development phase Code39 barcodes:
         yield [new LocalBarcodeScanResult(LabelSupportedElement::PART_LOT, 10, BarcodeSourceType::INTERNAL),
@@ -110,10 +116,14 @@ final class BarcodeScanHelperTest extends WebTestCase
         //Test IPN barcode
         yield [new LocalBarcodeScanResult(LabelSupportedElement::PART, 2, BarcodeSourceType::IPN),
             'IPN123'];
+        yield [new LocalBarcodeScanResult(LabelSupportedElement::PART, 2, BarcodeSourceType::IPN),
+            'ipn123'];
 
         //Test vendor barcode
         yield [new LocalBarcodeScanResult(LabelSupportedElement::PART_LOT, 2,BarcodeSourceType::USER_DEFINED),
             'lot2_vendor_barcode'];
+        yield [new LocalBarcodeScanResult(LabelSupportedElement::PART_LOT, 2, BarcodeSourceType::USER_DEFINED),
+            'LOT2_VENDOR_BARCODE'];
 
 
         $input =  "[)>\x1E06\x1DP596-777A1-ND\x1D1PXAF4444\x1DQ3\x1D10D1452\x1D1TBF1103\x1D4LUS\x1E\x04";
