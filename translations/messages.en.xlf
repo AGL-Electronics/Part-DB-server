@@ -91,6 +91,18 @@
         <target>New [currency]</target>
       </segment>
     </unit>
+    <unit id="x3v144s" name="project.edit.show">
+      <segment state="translated">
+        <source>project.edit.show</source>
+        <target>View</target>
+      </segment>
+    </unit>
+    <unit id="SZUtnh1" name="project.edit.show_bom">
+      <segment state="translated">
+        <source>project.edit.show_bom</source>
+        <target>BOM</target>
+      </segment>
+    </unit>
     <unit id="pe43jlV" name="project.edit">
       <notes>
         <note category="state" priority="1">new</note>
@@ -6379,6 +6391,18 @@ Element 1 -&gt; Element 1.2</target>
       <segment state="translated">
         <source>entity.delete.must_not_contain_prices</source>
         <target>Currency still contains price details. You have to change their currency to be able to delete this element.</target>
+      </segment>
+    </unit>
+    <unit id="zOou9bU" name="user.delete.anonymous_not_allowed">
+      <segment state="translated">
+        <source>user.delete.anonymous_not_allowed</source>
+        <target>The anonymous user can not be deleted, as it is needed to check the permissions of visitors who are not logged in.</target>
+      </segment>
+    </unit>
+    <unit id="bILRB0o" name="user.delete.self_not_allowed">
+      <segment state="translated">
+        <source>user.delete.self_not_allowed</source>
+        <target>You can not delete your own user account.</target>
       </segment>
     </unit>
     <unit id="nak8YJ9" name="entity.delete.must_not_contain_users">
@@ -14276,6 +14300,30 @@ Buerklin-API Authentication server:
         <target>Generate component images</target>
       </segment>
     </unit>
+    <unit id="iuoX0wd" name="part_list.action.group.attachments">
+      <segment state="translated">
+        <source>part_list.action.group.attachments</source>
+        <target>Attachments</target>
+      </segment>
+    </unit>
+    <unit id="EFG1h6t" name="part_list.action.download_external_attachments">
+      <segment state="translated">
+        <source>part_list.action.download_external_attachments</source>
+        <target>Download external attachments</target>
+      </segment>
+    </unit>
+    <unit id="UtvjlF9" name="part_list.action.download_external_attachments.all_types">
+      <segment state="translated">
+        <source>part_list.action.download_external_attachments.all_types</source>
+        <target>All attachment types</target>
+      </segment>
+    </unit>
+    <unit id="uFQ_7sd" name="part_list.action.download_external_attachments.error">
+      <segment state="translated">
+        <source>part_list.action.download_external_attachments.error</source>
+        <target>Attachment "%attachment%" could not be downloaded: %message%</target>
+      </segment>
+    </unit>
     <unit id="9rk9901" name="tools.value_calc.explanation">
       <segment state="translated">
         <source>tools.value_calc.explanation</source>
@@ -18114,6 +18162,12 @@ Buerklin-API Authentication server:
       <segment state="translated">
         <source>project.build.flash.builds_lot_not_addable</source>
         <target>The builds can not be added to the selected [[part_lot]], because its stock is unknown or its storage location is full. Choose another [[part_lot]] or let a new one be created.</target>
+      </segment>
+    </unit>
+    <unit id="gPXY_XU" name="log.undo.missing_data">
+      <segment state="translated">
+        <source>log.undo.missing_data</source>
+        <target>This can not be undone or reverted, because the log does not contain the needed data, or an element it depends on does not exist anymore.</target>
       </segment>
     </unit>
     <unit id="sy83LQE" name="log.undo.blocked_by_reservations">

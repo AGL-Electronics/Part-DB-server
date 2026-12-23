@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
-  <file id="validators.de">
+  <file id="validators.en">
     <unit id="cRbk.cm" name="part.master_attachment.must_be_picture">
       <segment state="translated">
         <source>part.master_attachment.must_be_picture</source>
@@ -347,6 +347,12 @@
       <segment state="translated">
         <source>tag.name.no_comma</source>
         <target>Ein Tag-Name darf kein Komma enthalten, da Tags durch Kommas getrennt werden.</target>
+      </segment>
+    </unit>
+    <unit id="xgZOUpW" name="validator.import.twig_mode_permission_required">
+      <segment state="translated">
+        <source>validator.import.twig_mode_permission_required</source>
+        <target>"%name%": Sie sind nicht berechtigt, Labelprofile zu importieren, die den Twig-Modus verwenden. Hierfür wird die Berechtigung "Twig-Modus benutzen" benötigt.</target>
       </segment>
     </unit>
   </file>
