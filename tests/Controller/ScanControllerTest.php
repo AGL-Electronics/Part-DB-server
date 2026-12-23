@@ -51,22 +51,75 @@ final class ScanControllerTest extends WebTestCase
     {
         $crawler = $this->client->request('GET', '/en/scan?stocktake=1');
         $this->assertResponseIsSuccessful();
+        $this->assertCount(1, $crawler->filter('#reader-box'));
         $this->assertCount(1, $crawler->filter('input#scan_dialog_stocktake_mode[checked]'));
         $this->assertCount(1, $crawler->filter('a.btn-outline-secondary[href="/en/scan"]'));
+        $this->assertCount(0, $crawler->filter('#scan-stocktake'));
     }
 
     public function testStocktakeModeShowsTheCountFormInsteadOfRedirecting(): void
     {
         $crawler = $this->client->request('GET', '/en/scan');
         $form = $crawler->filter('#scan_dialog_form')->form([
-            'scan_dialog[input]' => '0000001',
+            'scan_dialog[input]' => 'P0003',
             'scan_dialog[stocktake_mode]' => true,
         ]);
-        $crawler = $this->client->submit($form);
+        $this->client->submit($form);
+
+        $this->assertResponseRedirects('/en/scan?stocktake=1&input=P0003');
+        $crawler = $this->client->followRedirect();
 
         $this->assertResponseIsSuccessful();
         $this->assertCount(1, $crawler->filter('#scan-stocktake'));
-        $this->assertCount(1, $crawler->filter('input#scan_dialog_stocktake_mode[checked]'));
+        $this->assertCount(2, $crawler->filter('#scan-stocktake input[name="actual_amount"]'));
+        $this->assertCount(0, $crawler->filter('#reader-box'));
+        $this->assertSelectorNotExists('#scan-augmented-result');
+    }
+
+    public function testStocktakeLotScanAsksOnlyForThatLot(): void
+    {
+        $crawler = $this->client->request('GET', '/en/scan?stocktake=1&input=L0001');
+        $this->assertResponseIsSuccessful();
+        $this->assertCount(1, $crawler->filter('#scan-stocktake input[name="actual_amount"]'));
+        $this->assertCount(0, $crawler->filter('#reader-box'));
+    }
+
+    public function testStocktakeInputIsCaseInsensitive(): void
+    {
+        $crawler = $this->client->request('GET', '/en/scan?stocktake=1&input=l0001');
+        $this->assertResponseIsSuccessful();
+        $this->assertCount(1, $crawler->filter('#scan-stocktake input[name="actual_amount"]'));
+        $this->assertCount(0, $crawler->filter('#reader-box'));
+    }
+
+    public function testStocktakeLocationScanStaysOnTheScanner(): void
+    {
+        $this->client->request('GET', '/en/scan?stocktake=1&input=S0001');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('#reader-box');
+        $this->assertSelectorNotExists('#scan-stocktake');
+    }
+
+    public function testStocktakeSubmitReturnsToTheScanner(): void
+    {
+        $crawler = $this->client->request('GET', '/en/scan?stocktake=1&input=L0001');
+        $form = $crawler->filter('#scan-stocktake form')->form([
+            'actual_amount' => '7',
+        ]);
+        $this->client->submit($form);
+
+        $this->assertResponseRedirects('/en/scan?stocktake=1');
+        $crawler = $this->client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertCount(1, $crawler->filter('#reader-box'));
+        $this->assertCount(0, $crawler->filter('#scan-stocktake'));
+    }
+
+    public function testNavbarLinksToStockCount(): void
+    {
+        $crawler = $this->client->request('GET', '/en/');
+        $this->assertResponseIsSuccessful();
+        $this->assertGreaterThanOrEqual(1, $crawler->filter('a[href="/en/scan?stocktake=1"]')->count());
     }
 
     public function testReturnToScannerCheckboxPrefilledFromQuery(): void

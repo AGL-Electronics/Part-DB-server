@@ -15,6 +15,8 @@ about it.
 
 Without info mode, the barcode will directly redirect you to the corresponding page.
 
+Stock count mode is available from **Stock count** in the navbar, next to Orders. Scan a part or lot label, enter how many are left, submit, and the scanner opens again for the next label.
+
 ### Barcode matching
 
 When you scan a barcode, Part-DB will try to match it to an existing part, part lot or storage location first.

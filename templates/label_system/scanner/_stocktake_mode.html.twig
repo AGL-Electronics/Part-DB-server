@@ -2,12 +2,17 @@
 
 <div class="card border-primary mb-3" id="scan-stocktake">
     <h5 class="card-header text-bg-primary">
-        <i class="fas fa-clipboard-check fa-fw"></i> {% trans %}label_scanner.stocktake.title{% endtrans %}: {{ part.name }}
+        <i class="fas fa-clipboard-check fa-fw"></i> {{ part.name }}
     </h5>
     <div class="card-body">
+        {% if part.description is not empty %}
+            <p class="text-muted">{{ part.description | format_markdown(true) }}</p>
+        {% endif %}
+
         {% for lot in stocktake_lots %}
             <form method="post" action="{{ path('part_stocktake', {id: part.id}) }}"
-                  class="row g-2 align-items-end {% if not loop.last %}mb-3 pb-3 border-bottom{% endif %}">
+                  class="row g-2 align-items-end {% if not loop.last %}mb-3 pb-3 border-bottom{% endif %}"
+                  data-turbo="false">
                 <input type="hidden" name="_token" value="{{ csrf_token('part_stocktake-' ~ part.iD) }}">
                 <input type="hidden" name="lot_id" value="{{ lot.iD }}">
                 <input type="hidden" name="_redirect" value="{{ path('scan_dialog', {stocktake: 1}) }}">
@@ -22,13 +27,14 @@
                 </div>
                 {% if is_granted('stocktake', lot) %}
                     <div class="col">
-                        <label class="visually-hidden" for="scan-stocktake-amount-{{ lot.iD }}">
+                        <label class="form-label" for="scan-stocktake-amount-{{ lot.iD }}">
                             {% trans %}label_scanner.stocktake.actual_amount{% endtrans %}
                         </label>
                         <input class="form-control form-control-lg" id="scan-stocktake-amount-{{ lot.iD }}"
                                type="number" name="actual_amount" required min="0"
                                step="{{ (part.partUnit and not part.partUnit.integer) ? 'any' : '1' }}"
                                inputmode="{{ (part.partUnit and not part.partUnit.integer) ? 'decimal' : 'numeric' }}"
+                               autocomplete="off"
                                placeholder="{{ 'label_scanner.stocktake.actual_amount'|trans }}"
                                {% if loop.first %}{{ stimulus_controller('elements/autofocus') }}{% endif %}>
                     </div>
