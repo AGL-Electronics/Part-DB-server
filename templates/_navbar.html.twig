@@ -25,8 +25,11 @@
             </button>
             {% endif %}
             {% if is_granted("@tools.label_scanner") %}
-                <a href="{{ path('scan_dialog') }}" class="navbar-toggler nav-link ms-3">
+                <a href="{{ path('scan_dialog') }}" class="navbar-toggler nav-link ms-3" title="{% trans %}navbar.scanner.link{% endtrans %}">
                     <i class="fas fa-camera-retro fa-fw"></i>
+                </a>
+                <a href="{{ path('scan_dialog', {stocktake: 1}) }}" class="navbar-toggler nav-link" title="{% trans %}navbar.stock_count{% endtrans %}">
+                    <i class="fas fa-clipboard-check fa-fw"></i>
                 </a>
             {% endif %}
         </div>
@@ -109,6 +112,12 @@
                 {% if is_granted('@parts.read') %}
                     <li class="nav-item">
                         <a class="nav-link" href="{{ path('purchase_orders_list') }}">{% trans %}navbar.purchase_orders{% endtrans %}</a>
+                    </li>
+                {% endif %}
+
+                {% if is_granted('@tools.label_scanner') %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('scan_dialog', {stocktake: 1}) }}">{% trans %}navbar.stock_count{% endtrans %}</a>
                     </li>
                 {% endif %}
             </ul>

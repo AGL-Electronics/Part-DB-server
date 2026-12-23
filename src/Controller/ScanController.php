@@ -89,6 +89,14 @@ class ScanController extends AbstractController
             $input = $form['input']->getData();
         }
 
+        // Stock count is a scan → quantity → scan loop. After a camera/form scan, land on a
+        // GET URL so the quantity page can hide the camera and skip the decode dump.
+        if ($stocktakeMode && $form->isSubmitted() && $form->isValid() && is_string($input) && $input !== '') {
+            return $this->redirectToRoute('scan_dialog', [
+                'stocktake' => 1,
+                'input' => $input,
+            ]);
+        }
 
         if ($input !== null && $input !== '') {
             $mode = $form->isSubmitted() ? $form['mode']->getData() : null;
@@ -142,7 +150,17 @@ class ScanController extends AbstractController
                         $createUrl = $this->buildCreateUrlForScanResult($scan);
                     }
 
-                    if (TurboBundle::STREAM_FORMAT === $request->getPreferredFormat()) {
+                    if ($stocktakeMode) {
+                        // Keep the phone on the scanner until a part or lot is found.
+                        if ($resolvedPart === null) {
+                            $this->addFlash('warning', 'label_scanner.stocktake.need_part');
+                            $decoded = null;
+                            $dbEntity = null;
+                            $resolvedPart = null;
+                            $openUrl = null;
+                            $createUrl = null;
+                        }
+                    } elseif (TurboBundle::STREAM_FORMAT === $request->getPreferredFormat()) {
                         $request->setRequestFormat(TurboBundle::STREAM_FORMAT);
                         return $this->renderBlock('label_system/scanner/scanner.html.twig', 'scan_results', [
                             'decoded' => $decoded,
@@ -170,7 +188,7 @@ class ScanController extends AbstractController
             return $this->renderBlock('_turbo_control.html.twig', 'flashes');
         }
 
-        return $this->render('label_system/scanner/scanner.html.twig', [
+        return $this->render($stocktakeMode ? 'label_system/scanner/stocktake.html.twig' : 'label_system/scanner/scanner.html.twig', [
             'form' => $form,
 
             //Info mode
