@@ -94,7 +94,7 @@ final class PartProviderTest extends WebTestCase
         yield ['1.2 kg', '[[MASS]]'];
         yield ['10', '[[MIN_STOCK]]'];
         yield ['MPN123', '[[MPN]]'];
-        yield ['SMD, Tag1, Tag2', '[[TAGS]]'];
+        yield ['smd, tag1, tag2', '[[TAGS]]'];
         yield ['Active', '[[M_STATUS]]'];
         yield ['<b>Bold</b> <em>Italic</em>', '[[DESCRIPTION]]'];
         yield ['Bold Italic', '[[DESCRIPTION_T]]'];

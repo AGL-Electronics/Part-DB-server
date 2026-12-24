@@ -71,7 +71,7 @@ final class TagOrderingTest extends WebTestCase
             $rows = json_decode((string) $client->getResponse()->getContent(), true)['data'];
 
             //Only part 2 has tags in the fixtures
-            $this->assertStringContainsString('Part2', (string) $rows[0]['tags'], $direction);
+            $this->assertStringContainsString('part2', (string) $rows[0]['tags'], $direction);
             $this->assertSame('', trim(strip_tags((string) end($rows)['tags'])), $direction);
         }
     }

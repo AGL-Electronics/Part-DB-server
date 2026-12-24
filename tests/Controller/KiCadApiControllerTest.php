@@ -224,7 +224,7 @@ final class KiCadApiControllerTest extends WebTestCase
                         ),
                     'keywords' =>
                         array (
-                            'value' => 'Part2,test',
+                            'value' => 'part2,test',
                             'visible' => 'False',
                         ),
                     'datasheet' =>

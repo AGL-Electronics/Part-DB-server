@@ -32,7 +32,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
  * Runs the tag filters against the database, as they query the tag entities in subqueries.
- * The fixtures assign the tags "test" and "Part2" to part 2 only.
+ * The fixtures assign the tags "test" and "part2" to part 2 only.
  */
 final class TagFilteringTest extends KernelTestCase
 {
@@ -80,7 +80,7 @@ final class TagFilteringTest extends KernelTestCase
     public function testRegexSearchInTags(): void
     {
         $qb = $this->createPartQuery();
-        (new PartSearchFilter('^Part[0-9]$'))->setName(false)->setDescription(false)->setComment(false)
+        (new PartSearchFilter('^part[0-9]$'))->setName(false)->setDescription(false)->setComment(false)
             ->setCategory(false)->setStorelocation(false)->setOrdernr(false)->setMpn(false)->setSupplier(false)
             ->setManufacturer(false)->setFootprint(false)->setIpn(false)->setDbId(false)
             ->setTags(true)->setRegex(true)

@@ -76,13 +76,13 @@ final class PartEndpointTest extends CrudEndpointTestCase
         $this->_testPatchItem(1, [
             'tags' => 'SMD, smd, Resistor',
         ]);
-        self::assertJsonContains(['tags' => 'Resistor,SMD']);
+        self::assertJsonContains(['tags' => 'resistor,smd']);
 
         //A tag which already exists (here from the fixtures) is reused, regardless of its case
         $this->_testPatchItem(1, [
             'tags' => 'TEST, SMD',
         ]);
-        self::assertJsonContains(['tags' => 'SMD,test']);
+        self::assertJsonContains(['tags' => 'smd,test']);
     }
 
     public function testFilterByTag(): void

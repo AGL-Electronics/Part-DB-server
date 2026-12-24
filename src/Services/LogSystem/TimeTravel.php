@@ -411,6 +411,14 @@ class TimeTravel
             $new_value = $enum_class::from($new_value);
         }
 
+        //Tag names are stored in lowercase, and the key used to look them up is kept in sync by setName().
+        //History written before that can still contain the old spelling, so restore it through the setter.
+        if ($target_element instanceof Tag && $field === 'name' && is_string($new_value)) {
+            $target_element->setName($new_value);
+
+            return;
+        }
+
         $property->setValue($target_element, $new_value);
     }
 }

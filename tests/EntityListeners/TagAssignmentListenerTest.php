@@ -54,7 +54,7 @@ final class TagAssignmentListenerTest extends KernelTestCase
 
         $this->assertSame($tagCount + 1, $this->countTags());
         $this->assertTrue($part->getTagEntities()->contains($existing));
-        $this->assertSame(['Brand new', 'test'], $part->getTagNames());
+        $this->assertSame(['brand new', 'test'], $part->getTagNames());
     }
 
     public function testPartsShareANewTagCreatedInTheSameFlush(): void
@@ -130,15 +130,15 @@ final class TagAssignmentListenerTest extends KernelTestCase
 
         $this->assertSame($tagCount, $this->countTags());
         $reloaded = $this->em->find(Part::class, $part->getID());
-        $this->assertSame('Part2', $reloaded->getTags());
+        $this->assertSame('part2', $reloaded->getTags());
     }
 
     public function testRemovingATagKeepsTheTag(): void
     {
         $part = $this->em->find(Part::class, 2);
-        $this->assertSame('Part2,test', $part->getTags());
+        $this->assertSame('part2,test', $part->getTags());
         //Tags created by assigning them are deleted when unused, unless this is turned off (see TagCleanupListener)
-        $this->em->getRepository(Tag::class)->findOneBy(['name' => 'Part2'])->setAutoDelete(false);
+        $this->em->getRepository(Tag::class)->findOneBy(['name' => 'part2'])->setAutoDelete(false);
         $this->em->flush();
         $tagCount = $this->countTags();
 
@@ -156,8 +156,8 @@ final class TagAssignmentListenerTest extends KernelTestCase
         $part->setTags('b10, B2, a1');
         $this->em->flush();
 
-        $this->assertSame(['a1', 'B2', 'b10'], $part->getTagNames());
-        $this->assertSame(['a1', 'B2', 'b10'], array_map(static fn (Tag $t) => $t->getName(), $part->getSortedTagEntities()));
+        $this->assertSame(['a1', 'b2', 'b10'], $part->getTagNames());
+        $this->assertSame(['a1', 'b2', 'b10'], array_map(static fn (Tag $t) => $t->getName(), $part->getSortedTagEntities()));
     }
 
     public function testChangingOnlyTheTagsIsAnEditOfThePart(): void
@@ -174,11 +174,11 @@ final class TagAssignmentListenerTest extends KernelTestCase
         $log = $this->em->getRepository(ElementEditedLogEntry::class)
             ->findOneBy(['target_type' => LogTargetType::PART, 'target_id' => 2], ['id' => 'DESC']);
         $this->assertNotNull($log);
-        $this->assertSame('Part2,test', $log->getOldData()['tags']);
+        $this->assertSame('part2,test', $log->getOldData()['tags']);
 
         //The time travel restores the tags from the log
         self::getContainer()->get(TimeTravel::class)->applyEntry($part, $log);
-        $this->assertSame('Part2,test', $part->getTags());
+        $this->assertSame('part2,test', $part->getTags());
     }
 
     public function testUnchangedTagsAreNoEdit(): void
