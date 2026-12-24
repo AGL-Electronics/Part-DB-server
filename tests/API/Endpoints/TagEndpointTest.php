@@ -80,7 +80,7 @@ final class TagEndpointTest extends CrudEndpointTestCase
 
         //Renaming a tag renames it on all parts
         self::createAuthenticatedClient()->request('GET', '/api/parts/2');
-        self::assertJsonContains(['tags' => 'Renamed,test']);
+        self::assertJsonContains(['tags' => 'renamed,test']);
     }
 
     public function testDeleteItem(): void
@@ -96,7 +96,7 @@ final class TagEndpointTest extends CrudEndpointTestCase
         self::assertResponseStatusCodeSame(409);
 
         self::createAuthenticatedClient()->request('GET', $this->getItemPath(3));
-        self::assertJsonContains(['name' => 'Node 1.1.1', 'parent' => $this->getItemPath(2)]);
+        self::assertJsonContains(['name' => 'node 1.1.1', 'parent' => $this->getItemPath(2)]);
     }
 
     public function testDeletingAnAssignedTagIsRejected(): void
@@ -106,7 +106,7 @@ final class TagEndpointTest extends CrudEndpointTestCase
         self::assertResponseStatusCodeSame(409);
 
         self::createAuthenticatedClient()->request('GET', '/api/parts/2');
-        self::assertJsonContains(['tags' => 'Part2,test']);
+        self::assertJsonContains(['tags' => 'part2,test']);
     }
 
     public function testTooLongTagNamesOfPartsAreRejected(): void

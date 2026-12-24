@@ -70,8 +70,8 @@ use Symfony\Component\Validator\Constraints as Assert;
  * tag can be renamed or styled in one place, and tags can be grouped in a hierarchy like the other data structures.
  *
  * Unlike the other data structures, a tag name is unique across all tags, not only among its siblings: tags are still
- * assigned by their names (see Part::setTags()), so a name must stand for exactly one tag. Names are compared
- * case-insensitively, so "SMD" and "smd" are the same tag. To have the database compare names the same way on all
+ * assigned by their names (see Part::setTags()), so a name must stand for exactly one tag. Names are stored in
+ * lowercase, so "SMD" and "smd" are the same tag. To have the database compare names the same way on all
  * platforms, every tag stores the key of its name (see nameKey()), which is unique. The parent only groups tags, and
  * passes its color on.
  *
@@ -325,12 +325,12 @@ class Tag extends AbstractPartsContainingDBElement
     }
 
     /**
-     * Brings a tag name into the form it is stored in: without surrounding whitespace and with inner whitespace
-     * collapsed, so that "SMD " and "SMD" do not end up as two tags.
+     * Brings a tag name into the form it is stored in: lowercase, without surrounding whitespace and with inner
+     * whitespace collapsed, so that "SMD", "smd" and "SMD " are the same tag.
      */
     public static function normalizeName(string $name): string
     {
-        return trim((string) preg_replace('/\s+/u', ' ', $name));
+        return mb_strtolower(trim((string) preg_replace('/\s+/u', ' ', $name)));
     }
 
     /**
@@ -344,8 +344,7 @@ class Tag extends AbstractPartsContainingDBElement
     }
 
     /**
-     * Splits a comma-separated list of tag names into the distinct, normalized names it contains, keeping the
-     * first spelling of names which only differ in case.
+     * Splits a comma-separated list of tag names into the distinct, lowercase names it contains.
      * @return list<string>
      */
     public static function splitNames(string $names): array

@@ -29,7 +29,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
- * The fixtures assign the tags "test" and "Part2" to part 2 only.
+ * The fixtures assign the tags "test" and "part2" to part 2 only.
  */
 final class TagRepositoryTest extends KernelTestCase
 {
@@ -44,7 +44,7 @@ final class TagRepositoryTest extends KernelTestCase
 
     public function testFindOneByNameIsCaseInsensitive(): void
     {
-        $this->assertSame('Part2', $this->repo->findOneByName(' PART2 ')?->getName());
+        $this->assertSame('part2', $this->repo->findOneByName(' PART2 ')?->getName());
         $this->assertNull($this->repo->findOneByName('unknown'));
     }
 
@@ -53,9 +53,9 @@ final class TagRepositoryTest extends KernelTestCase
         $this->em->persist(new Tag('Über'));
         $this->em->flush();
 
-        $this->assertSame('Über', $this->repo->findOneByName('über')?->getName());
-        $this->assertSame('Über', $this->repo->findOneByName('ÜBER')?->getName());
-        $this->assertSame(['Über'], $this->repo->findNamesStartingWith('üB', 10));
+        $this->assertSame('über', $this->repo->findOneByName('über')?->getName());
+        $this->assertSame('über', $this->repo->findOneByName('ÜBER')?->getName());
+        $this->assertSame(['über'], $this->repo->findNamesStartingWith('üB', 10));
     }
 
     public function testFindTagsStartingWithReportsIfTheTagIsSelectable(): void
@@ -65,8 +65,8 @@ final class TagRepositoryTest extends KernelTestCase
         $this->em->flush();
 
         $this->assertSame([
-            ['name' => 'Zz group', 'selectable' => false],
-            ['name' => 'Zz normal', 'selectable' => true],
+            ['name' => 'zz group', 'selectable' => false],
+            ['name' => 'zz normal', 'selectable' => true],
         ], $this->repo->findTagsStartingWith('zz', 10));
     }
 
@@ -91,7 +91,7 @@ final class TagRepositoryTest extends KernelTestCase
         $this->assertSame(0, $this->repo->getPartsCount($group));
         $this->assertSame(1, $this->repo->getPartsCountRecursive($group));
         $this->assertSame([2], array_map(static fn(Part $p) => $p->getID(), $this->repo->getPartsRecursive($group)));
-        $this->assertSame(['Group', 'Part2', 'test'], $this->sorted($this->repo->getSubtreeNames($group)));
+        $this->assertSame(['group', 'part2', 'test'], $this->sorted($this->repo->getSubtreeNames($group)));
     }
 
     /**

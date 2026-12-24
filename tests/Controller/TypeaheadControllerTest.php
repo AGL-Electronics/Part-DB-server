@@ -107,7 +107,7 @@ final class TypeaheadControllerTest extends WebTestCase
 
         $tags = json_decode($client->getResponse()->getContent(), true);
         $this->assertIsArray($tags);
-        $this->assertContains(['name' => 'Part2', 'selectable' => true], $tags);
+        $this->assertContains(['name' => 'part2', 'selectable' => true], $tags);
         foreach ($tags as $tag) {
             $this->assertIsString($tag['name']);
             $this->assertIsBool($tag['selectable']);
@@ -121,7 +121,7 @@ final class TypeaheadControllerTest extends WebTestCase
 
         $tags = json_decode($client->getResponse()->getContent(), true);
         self::assertIsArray($tags);
-        self::assertContains(['name' => 'Part2', 'selectable' => true], $tags);
+        self::assertContains(['name' => 'part2', 'selectable' => true], $tags);
         self::assertContains(['name' => 'test', 'selectable' => true], $tags);
         foreach ($tags as $tag) {
             self::assertIsString($tag['name']);

@@ -93,16 +93,16 @@ final class TimeTravelTest extends KernelTestCase
 
     public function testRevertingAPartRestoresTheNamesOfItsTags(): void
     {
-        //Part 2 has the tags "Part2" and "test". "Part2" was renamed after the timestamp, which only the tag's history
-        //records, not the part's
+        //Part 2 has the tags "part2" and "test". "part2" was renamed after the timestamp, which only the tag's history
+        //records, not the part's. The old name is stored in lowercase again when it is restored.
         $tag = $this->em->find(Tag::class, 9);
-        $this->assertSame('Part2', $tag->getName());
+        $this->assertSame('part2', $tag->getName());
         $this->logRename($tag, 'Before rename');
 
         $part = $this->em->find(Part::class, 2);
         $this->service->revertEntityToTimestamp($part, new \DateTime('-1 hour'));
 
-        $this->assertSame(['Before rename', 'test'], $this->tagNames($part));
+        $this->assertSame(['before rename', 'test'], $this->tagNames($part));
     }
 
     public function testRevertingAPartRestoresTheNamesOfTagsItDoesNotHaveAnymore(): void
@@ -122,7 +122,7 @@ final class TimeTravelTest extends KernelTestCase
 
         $this->service->revertEntityToTimestamp($part, new \DateTime('-1 hour'));
 
-        $this->assertSame(['Before rename', 'Part2', 'test'], $this->tagNames($part));
+        $this->assertSame(['before rename', 'part2', 'test'], $this->tagNames($part));
     }
 
     private function logRename(Tag $tag, string $oldName): void

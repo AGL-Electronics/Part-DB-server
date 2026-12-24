@@ -31,9 +31,9 @@ final class TagTest extends TestCase
 {
     public function testNameIsNormalized(): void
     {
-        $this->assertSame('SMD', (new Tag('  SMD '))->getName());
-        $this->assertSame('Risk High', (new Tag('Risk   High'))->getName());
-        $this->assertSame('Risk High', (new Tag())->setName("Risk\tHigh ")->getName());
+        $this->assertSame('smd', (new Tag('  SMD '))->getName());
+        $this->assertSame('risk high', (new Tag('Risk   High'))->getName());
+        $this->assertSame('risk high', (new Tag())->setName("Risk\tHigh ")->getName());
     }
 
     public function testNameKeyIgnoresCaseAndWhitespace(): void
@@ -47,8 +47,7 @@ final class TagTest extends TestCase
     {
         $this->assertSame([], Tag::splitNames(''));
         $this->assertSame([], Tag::splitNames(' , ,'));
-        //The first spelling of names which only differ in case wins
-        $this->assertSame(['test', 'Part2'], Tag::splitNames('test, Test, Part2'));
+        $this->assertSame(['test', 'part2'], Tag::splitNames('test, Test, Part2'));
         $this->assertSame(['a', 'b c'], Tag::splitNames('a,b  c,'));
     }
 
@@ -88,7 +87,7 @@ final class TagTest extends TestCase
         //A tag which is still wanted keeps its instance, even if it is spelled differently now
         $part->setTags('smd, 0603');
         $this->assertSame($smd, $this->findTag($part, 'SMD'));
-        $this->assertSame(['0603', 'SMD'], $part->getTagNames());
+        $this->assertSame(['0603', 'smd'], $part->getTagNames());
         $this->assertNull($this->findTag($part, 'Resistor'));
     }
 
@@ -96,7 +95,7 @@ final class TagTest extends TestCase
     {
         $part = new Part();
         $part->setTags('b, Tag10, a, Tag2');
-        $this->assertSame('a,b,Tag2,Tag10', $part->getTags());
+        $this->assertSame('a,b,tag2,tag10', $part->getTags());
 
         $part->setTags('');
         $this->assertSame('', $part->getTags());
@@ -123,8 +122,8 @@ final class TagTest extends TestCase
         $clone = clone $part;
         $clone->setTags('SMD, THT');
 
-        $this->assertSame('SMD', $part->getTags());
-        $this->assertSame('SMD,THT', $clone->getTags());
+        $this->assertSame('smd', $part->getTags());
+        $this->assertSame('smd,tht', $clone->getTags());
         //Both refer to the same tag entity
         $this->assertSame($this->findTag($part, 'SMD'), $this->findTag($clone, 'SMD'));
     }
