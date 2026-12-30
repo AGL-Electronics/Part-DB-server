@@ -194,6 +194,10 @@ class Category extends AbstractPartsContainingDBElement
     #[ORM\Column(type: Types::STRING, length: 255, nullable: false, options: ['default' => ''])]
     protected string $part_ipn_prefix = '';
 
+    #[Groups(['full', 'import', 'category:read', 'category:write'])]
+    #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
+    protected bool $expanded_by_default = false;
+
     /**
      * @var bool Set to true, if the footprints should be disabled for parts this category (not implemented yet).
      */
@@ -323,6 +327,18 @@ class Category extends AbstractPartsContainingDBElement
     public function setPartIpnPrefix(string $part_ipn_prefix): void
     {
         $this->part_ipn_prefix = $part_ipn_prefix;
+    }
+
+    public function isExpandedByDefault(): bool
+    {
+        return $this->expanded_by_default;
+    }
+
+    public function setExpandedByDefault(bool $expanded): self
+    {
+        $this->expanded_by_default = $expanded;
+
+        return $this;
     }
 
     public function isDisableFootprints(): bool

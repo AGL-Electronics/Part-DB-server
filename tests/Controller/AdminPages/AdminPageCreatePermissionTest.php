@@ -225,6 +225,28 @@ final class AdminPageCreatePermissionTest extends WebTestCase
         $this->assertCategoryCreatedAndRemoveIt('New element');
     }
 
+    public function testCategoryExpansionCheckboxIsOffByDefaultAndCanBeSaved(): void
+    {
+        $client = $this->createUserClient('user');
+        $page = $client->request('GET', '/en/category/new');
+        $tokens = $this->getFormTokens($page);
+        $form = $this->getEntityFormName($tokens);
+        $checkbox = $page->filter('input[type="checkbox"][name="'.$form.'[expanded_by_default]"]');
+        self::assertCount(1, $checkbox);
+        self::assertNull($checkbox->attr('checked'));
+        self::assertNull($checkbox->attr('disabled'));
+
+        $client->request('POST', '/en/category/new', [$form => [
+            'name' => 'Open group', 'expanded_by_default' => '1', '_token' => $tokens[$form],
+        ]]);
+        self::assertResponseRedirects();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $category = $em->getRepository(Category::class)->findOneBy(['name' => 'Open group']);
+        self::assertNotNull($category);
+        self::assertTrue($category->isExpandedByDefault());
+        $this->assertCategoryCreatedAndRemoveIt('Open group');
+    }
+
     public function testMassCreationWorksWithCreatePermission(): void
     {
         $client = $this->createUserClient('user');

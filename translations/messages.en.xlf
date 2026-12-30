@@ -4544,6 +4544,18 @@ If you have done this incorrectly or if a computer is no longer trusted, you can
         <target>Save</target>
       </segment>
     </unit>
+    <unit id="wk1dRuZ" name="category.edit.expanded_by_default">
+      <segment state="translated">
+        <source>category.edit.expanded_by_default</source>
+        <target>Expand by default</target>
+      </segment>
+    </unit>
+    <unit id="A6as7g0" name="category.edit.expanded_by_default.help">
+      <segment state="translated">
+        <source>category.edit.expanded_by_default.help</source>
+        <target>Show this category’s immediate children when the tree opens. Each child has its own setting. You can still collapse the category.</target>
+      </segment>
+    </unit>
     <unit id="3U7Agm7" name="category.edit.disable_footprints">
       <notes>
         <note priority="1">obsolete</note>
@@ -18528,6 +18540,186 @@ Buerklin-API Authentication server:
       <segment state="translated">
         <source>perm.custom_views.share</source>
         <target>Share views with all users</target>
+      </segment>
+    </unit>
+    <unit id="8yGRQhi" name="settings.system.backup">
+      <segment state="translated">
+        <source>settings.system.backup</source>
+        <target>Database backup</target>
+      </segment>
+    </unit>
+    <unit id="3fGMieQ" name="settings.system.backup.enabled">
+      <segment state="translated">
+        <source>settings.system.backup.enabled</source>
+        <target>Enable scheduled S3 backups</target>
+      </segment>
+    </unit>
+    <unit id="K3spK6P" name="settings.system.backup.endpoint">
+      <segment state="translated">
+        <source>settings.system.backup.endpoint</source>
+        <target>S3 endpoint</target>
+      </segment>
+    </unit>
+    <unit id="aSJU4jQ" name="settings.system.backup.endpoint.help">
+      <segment state="translated">
+        <source>settings.system.backup.endpoint.help</source>
+        <target>Server URL only, without a bucket or path. Use HTTPS except on a trusted test network, e.g. http://minio:9000.</target>
+      </segment>
+    </unit>
+    <unit id="sEZYVsh" name="settings.system.backup.region">
+      <segment state="translated">
+        <source>settings.system.backup.region</source>
+        <target>Region</target>
+      </segment>
+    </unit>
+    <unit id="Iprz_wX" name="settings.system.backup.bucket">
+      <segment state="translated">
+        <source>settings.system.backup.bucket</source>
+        <target>Bucket</target>
+      </segment>
+    </unit>
+    <unit id="pQ2C7TQ" name="settings.system.backup.prefix">
+      <segment state="translated">
+        <source>settings.system.backup.prefix</source>
+        <target>Prefix</target>
+      </segment>
+    </unit>
+    <unit id="lRslxr5" name="settings.system.backup.accessKey">
+      <segment state="translated">
+        <source>settings.system.backup.accessKey</source>
+        <target>Access key ID</target>
+      </segment>
+    </unit>
+    <unit id="XB5cW11" name="settings.system.backup.secretKey">
+      <segment state="translated">
+        <source>settings.system.backup.secretKey</source>
+        <target>Secret access key</target>
+      </segment>
+    </unit>
+    <unit id="lmGQuWA" name="settings.system.backup.secretKey.help">
+      <segment state="translated">
+        <source>settings.system.backup.secretKey.help</source>
+        <target>Both keys are encrypted using APP_SECRET. Leave either field blank to keep its saved value.</target>
+      </segment>
+    </unit>
+    <unit id="YBzZ.1a" name="settings.system.backup.pathStyle">
+      <segment state="translated">
+        <source>settings.system.backup.pathStyle</source>
+        <target>Use path-style addressing</target>
+      </segment>
+    </unit>
+    <unit id="hM50Cpg" name="settings.system.backup.hourUtc">
+      <segment state="translated">
+        <source>settings.system.backup.hourUtc</source>
+        <target>Daily hour (UTC)</target>
+      </segment>
+    </unit>
+    <unit id="3DeGdg5" name="settings.system.backup.retentionDays">
+      <segment state="translated">
+        <source>settings.system.backup.retentionDays</source>
+        <target>Retention (days)</target>
+      </segment>
+    </unit>
+    <unit id="Jyz0.tj" name="settings.system.backup.lastSuccessAt">
+      <segment state="translated">
+        <source>settings.system.backup.lastSuccessAt</source>
+        <target>Last successful upload (UTC)</target>
+      </segment>
+    </unit>
+    <unit id="ROsny8L" name="settings.system.backup.lastObject">
+      <segment state="translated">
+        <source>settings.system.backup.lastObject</source>
+        <target>Last archive</target>
+      </segment>
+    </unit>
+    <unit id="D7wjs9N" name="settings.system.backup.lastError">
+      <segment state="translated">
+        <source>settings.system.backup.lastError</source>
+        <target>Last error</target>
+      </segment>
+    </unit>
+    <unit id="O0RO0zG" name="settings.system.backup.intervalHours">
+      <segment state="translated">
+        <source>settings.system.backup.intervalHours</source>
+        <target>Interval (hours)</target>
+      </segment>
+    </unit>
+    <unit id="vcX1jDF" name="settings.system.backup.intervalHours.help">
+      <segment state="translated">
+        <source>settings.system.backup.intervalHours.help</source>
+        <target>1–168 hours after the last successful upload, starting immediately. Set to 0 to run once a day at the UTC hour below.</target>
+      </segment>
+    </unit>
+    <unit id="XUiCryV" name="settings.system.backup.includeFiles">
+      <segment state="translated">
+        <source>settings.system.backup.includeFiles</source>
+        <target>Include uploaded attachments</target>
+      </segment>
+    </unit>
+    <unit id="412YAKq" name="settings.system.backup.lastManifest">
+      <segment state="translated">
+        <source>settings.system.backup.lastManifest</source>
+        <target>Last manifest</target>
+      </segment>
+    </unit>
+    <unit id="ax1r5Lw" name="settings.system.backup.prefix.help">
+      <segment state="translated">
+        <source>settings.system.backup.prefix.help</source>
+        <target>Use a dedicated folder, e.g. backups/partdb. Use letters, numbers, dots, underscores or hyphens. Folder names cannot start with a dot.</target>
+      </segment>
+    </unit>
+    <unit id="zOxCVMC" name="settings.system.backup.invalid">
+      <segment state="translated">
+        <source>settings.system.backup.invalid</source>
+        <target>Enter a valid value for this field to enable S3 backups.</target>
+      </segment>
+    </unit>
+    <unit id="OYCTcF_" name="settings.system.backup.status">
+      <segment state="translated">
+        <source>settings.system.backup.status</source>
+        <target>Backup status</target>
+      </segment>
+    </unit>
+    <unit id="OfPsRCw" name="settings.system.backup.error.dump">
+      <segment state="translated">
+        <source>settings.system.backup.error.dump</source>
+        <target>Could not create the backup archive.</target>
+      </segment>
+    </unit>
+    <unit id="58MYY8y" name="settings.system.backup.error.upload">
+      <segment state="translated">
+        <source>settings.system.backup.error.upload</source>
+        <target>Could not upload the archive or manifest to S3.</target>
+      </segment>
+    </unit>
+    <unit id="nKDCeen" name="settings.system.backup.error.retention">
+      <segment state="translated">
+        <source>settings.system.backup.error.retention</source>
+        <target>Upload succeeded, but expired backups could not be removed.</target>
+      </segment>
+    </unit>
+    <unit id="qs7npLR" name="settings.system.backup.command">
+      <segment state="translated">
+        <source>settings.system.backup.command</source>
+        <target>Upload a backup to the configured S3 bucket</target>
+      </segment>
+    </unit>
+    <unit id="B_3GYmc" name="settings.system.backup.command.due">
+      <segment state="translated">
+        <source>settings.system.backup.command.due</source>
+        <target>Run only when scheduled and due</target>
+      </segment>
+    </unit>
+    <unit id="gQlPlrK" name="settings.system.backup.command.failed">
+      <segment state="translated">
+        <source>settings.system.backup.command.failed</source>
+        <target>S3 backup failed. Check the configuration and status under Settings → System → Database backup.</target>
+      </segment>
+    </unit>
+    <unit id="uDDg4qG" name="settings.system.backup.command.success">
+      <segment state="translated">
+        <source>settings.system.backup.command.success</source>
+        <target>Uploaded %key% and its manifest.</target>
       </segment>
     </unit>
   </file>

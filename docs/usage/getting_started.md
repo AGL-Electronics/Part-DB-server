@@ -159,6 +159,11 @@ See [Concepts]({% link concepts.md %}) for an example tree structure.
 
 Creating/Editing categories is done in the tools sidebar under "Edit -> Categories".
 
+On the **Common** tab, tick **Expand by default** on each category whose immediate children should appear
+when the tree opens. The setting is off by default and does not depend on the name. For example, check
+Electrical and Mechanical but leave Cables unchecked to show Cables without its cross-sections. Anyone can
+still collapse or expand a branch while browsing. Use **Parent** to move an existing category under a group.
+
 Every part has to be assigned to a category, so you should create at least one category before you start adding parts.
 
 ## (Optional) Create Footprints
