@@ -40,6 +40,8 @@ final class InstallP700LabelProfilesCommand extends Command
     public const LINES = '<div class="stacked-name">[[NAME]]</div>'."\n"
         .'<div class="stacked-desc">[[DESCRIPTION_T]]</div>';
     public const BESIDE_LINES = '<div class="beside-name">[[NAME]]</div>';
+    public const BESIDE_BOX_LINES = '<div class="beside-name">[[NAME]]</div>'."\n"
+        .'<div class="beside-code">[[CONTAINER_CODE]]</div>';
     public const TEXT_LINES = '<div class="desc-only">[[DESCRIPTION_T]]</div>';
 
     public function __construct(
@@ -146,6 +148,16 @@ final class InstallP700LabelProfilesCommand extends Command
                 'comment' => 'Brother P-touch P700 12mm TZe tape for storage locations. QR and location name sit side by side. The bridge cuts the tape to the name.',
             ],
             [
+                'name' => 'P700 24mm',
+                'width' => 80.0,
+                'height' => 24.0,
+                'element' => LabelSupportedElement::STORELOCATION,
+                'barcode' => BarcodeType::QR,
+                'lines' => self::BESIDE_BOX_LINES,
+                'additional_css' => $this->besideBoxCss(width: 80.0, height: 24.0, qrSize: '20mm', nameSize: '13pt', codeSize: '10pt', pageMargin: '0.8mm'),
+                'comment' => 'Brother P-touch P700 24mm TZe tape for eurobox storage locations. QR, location name, and CNT container number sit side by side.',
+            ],
+            [
                 'name' => 'P700 12mm description',
                 'width' => 50.0,
                 'height' => 12.0,
@@ -184,6 +196,19 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
 @page { size: {$width}mm {$height}mm; margin: {$pageMargin}; }
 .beside-qr { width: {$qrSize}; height: {$qrSize}; }
 .beside-name { font-size: {$nameSize}; }
+CSS;
+    }
+
+    private function besideBoxCss(float $width, float $height, string $qrSize, string $nameSize, string $codeSize, string $pageMargin): string
+    {
+        return <<<CSS
+/* label-layout-beside */
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
+@page { size: {$width}mm {$height}mm; margin: {$pageMargin}; }
+.beside-barcode { width: {$qrSize}; }
+.beside-qr { width: {$qrSize}; height: {$qrSize}; }
+.beside-name { font-size: {$nameSize}; }
+.beside-code { font-size: {$codeSize}; }
 CSS;
     }
 

@@ -109,6 +109,7 @@ final class LabelExampleElementsGenerator
         $storelocation = new StorageLocation();
         $storelocation->setName('Location 1');
         $storelocation->setComment('Example comment');
+        $storelocation->setContainerCode(StorageLocationContainerCodeAllocator::PREVIEW_CODE);
         $storelocation->updateTimestamps();
         $storelocation->setOwner($this->getUser());
 

@@ -28,6 +28,7 @@ use App\Form\Type\UserSelectType;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 
 class StorelocationAdminForm extends AbstractType
@@ -45,6 +46,13 @@ class StorelocationAdminForm extends AbstractType
     {
         $entity = $options['data'];
         $is_new = null === $entity->getID();
+
+        $builder->add('container_code', TextType::class, [
+            'required' => false,
+            'label' => 'storelocation.container_code.label',
+            'help' => 'storelocation.container_code.help',
+            'disabled' => true,
+        ]);
 
         $builder->add('is_full', CheckboxType::class, [
             'required' => false,

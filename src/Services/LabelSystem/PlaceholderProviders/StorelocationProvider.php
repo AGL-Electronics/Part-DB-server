@@ -37,6 +37,10 @@ class StorelocationProvider implements PlaceholderProviderInterface
             if ('[[OWNER_USERNAME]]' === $placeholder) {
                 return $label_target->getOwner() instanceof User ? htmlspecialchars($label_target->getOwner()->getUsername()) : '';
             }
+
+            if ('[[CONTAINER_CODE]]' === $placeholder) {
+                return htmlspecialchars((string) ($label_target->getContainerCode() ?? ''));
+            }
         }
 
         return null;

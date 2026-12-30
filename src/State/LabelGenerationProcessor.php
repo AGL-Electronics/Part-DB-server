@@ -32,6 +32,7 @@ use App\Repository\DBElementRepository;
 use App\Repository\LabelProfileRepository;
 use App\Services\ElementTypeNameGenerator;
 use App\Services\LabelSystem\LabelGenerator;
+use App\Services\LabelSystem\StorageLocationContainerCodeAllocator;
 use App\Services\Misc\RangeParser;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -48,6 +49,7 @@ readonly class LabelGenerationProcessor implements ProcessorInterface
         private RangeParser $rangeParser,
         private ElementTypeNameGenerator $elementTypeNameGenerator,
         private Security $security,
+        private StorageLocationContainerCodeAllocator $containerCodeAllocator,
     ) {
     }
 
@@ -112,6 +114,8 @@ readonly class LabelGenerationProcessor implements ProcessorInterface
                 throw new AccessDeniedHttpException('You do not have permission to read one or more of the requested elements.');
             }
         }
+
+        $this->containerCodeAllocator->ensureForLabel($elements, $options->getHeight());
 
         // Generate the PDF
         try {

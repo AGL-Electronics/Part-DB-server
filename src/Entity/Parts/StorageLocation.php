@@ -247,6 +247,13 @@ class StorageLocation extends AbstractPartsContainingDBElement
     #[Groups(['location:read'])]
     protected ?\DateTimeImmutable $lastModified = null;
 
+    /**
+     * Permanent CNT number for eurobox locations. Assigned when a 24 mm label is generated.
+     */
+    #[ORM\Column(name: 'container_code', type: Types::STRING, length: 16, unique: true, nullable: true)]
+    #[Groups(['location:read'])]
+    protected ?string $container_code = null;
+
 
     /********************************************************************************
      *
@@ -366,6 +373,20 @@ class StorageLocation extends AbstractPartsContainingDBElement
 
         return $this;
     }
+
+    public function getContainerCode(): ?string
+    {
+        return $this->container_code;
+    }
+
+    public function setContainerCode(?string $container_code): self
+    {
+        $container_code = $container_code !== null ? trim($container_code) : null;
+        $this->container_code = $container_code === '' ? null : $container_code;
+
+        return $this;
+    }
+
     public function __construct()
     {
         parent::__construct();

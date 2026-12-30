@@ -120,6 +120,7 @@ const PLACEHOLDERS = [
             ['[[CREATION_DATE]]', 'Creation datetime'],
             ['[[OWNER]]', 'Full name of the location owner'],
             ['[[OWNER_USERNAME]]', 'Username of the location owner'],
+            ['[[CONTAINER_CODE]]', 'CNT container number'],
         ]
     },
     {
