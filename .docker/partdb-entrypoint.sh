@@ -113,5 +113,15 @@ if [ "${1#-}" != "$1" ]; then
 	set -- apache2-foreground "$@"
 fi
 
+# Only start the scheduler with the web server, never for one-off CLI containers.
+if [ "${1##*/}" = "apache2-foreground" ] && [ "${PARTDB_S3_SCHEDULER:-true}" = "true" ]; then
+    (
+        while true; do
+            sudo -E -u www-data php /var/www/html/bin/console partdb:backup:s3 --if-due --no-interaction || :
+            sleep 900
+        done
+    ) &
+fi
+
 # Pass to the original entrypoint
 exec "$@"

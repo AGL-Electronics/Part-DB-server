@@ -82,4 +82,13 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 	touch var/frankenphp/frankenphp_restart.trigger
 fi
 
+if [ "$1" = 'frankenphp' ] && [ "$2" = 'run' ] && [ "${PARTDB_S3_SCHEDULER:-true}" = 'true' ]; then
+	(
+		while true; do
+			php bin/console partdb:backup:s3 --if-due --no-interaction || :
+			sleep 900
+		done
+	) &
+fi
+
 exec docker-php-entrypoint "$@"

@@ -32,6 +32,20 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 #[Group('DB')]
 final class SettingsControllerTest extends WebTestCase
 {
+    public function testBackupControlsAreVisibleInSystemSettings(): void
+    {
+        $client = static::createClient();
+        $this->loginAsAdmin($client);
+        $client->request('GET', '/en/settings');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('input[name="form[system][backup][enabled]"][type="checkbox"]');
+        self::assertSelectorExists('input[name="form[system][backup][endpoint]"]');
+        self::assertSelectorExists('input[name="form[system][backup][secretKey]"][type="password"]');
+        self::assertSelectorExists('input[name="form[system][backup][intervalHours]"]');
+        self::assertSelectorExists('input[name="form[system][backup][retentionDays]"]');
+        self::assertSelectorExists('[name="form[system][backup][status][lastSuccessAt]"][disabled]');
+    }
+
     public function testSystemSettingsLinksProviderSettingsInsteadOfEmbeddingThem(): void
     {
         $client = static::createClient();

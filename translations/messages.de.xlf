@@ -17700,5 +17700,185 @@ Buerklin-API-Authentication-Server:
         <target>Dies kann nicht rückgängig gemacht oder zurückgesetzt werden, da der Logeintrag nicht die benötigten Daten enthält oder ein Element, von dem es abhängt, nicht mehr existiert.</target>
       </segment>
     </unit>
+    <unit id="8yGRQhi" name="settings.system.backup">
+      <segment state="translated">
+        <source>settings.system.backup</source>
+        <target>Datenbanksicherung</target>
+      </segment>
+    </unit>
+    <unit id="3fGMieQ" name="settings.system.backup.enabled">
+      <segment state="translated">
+        <source>settings.system.backup.enabled</source>
+        <target>Geplante S3-Sicherungen aktivieren</target>
+      </segment>
+    </unit>
+    <unit id="K3spK6P" name="settings.system.backup.endpoint">
+      <segment state="translated">
+        <source>settings.system.backup.endpoint</source>
+        <target>S3-Endpunkt</target>
+      </segment>
+    </unit>
+    <unit id="aSJU4jQ" name="settings.system.backup.endpoint.help">
+      <segment state="translated">
+        <source>settings.system.backup.endpoint.help</source>
+        <target>Nur die Server-URL ohne Bucket oder Pfad angeben. Außer in vertrauenswürdigen Testnetzen (z. B. http://minio:9000) HTTPS verwenden.</target>
+      </segment>
+    </unit>
+    <unit id="sEZYVsh" name="settings.system.backup.region">
+      <segment state="translated">
+        <source>settings.system.backup.region</source>
+        <target>Region</target>
+      </segment>
+    </unit>
+    <unit id="Iprz_wX" name="settings.system.backup.bucket">
+      <segment state="translated">
+        <source>settings.system.backup.bucket</source>
+        <target>Bucket</target>
+      </segment>
+    </unit>
+    <unit id="pQ2C7TQ" name="settings.system.backup.prefix">
+      <segment state="translated">
+        <source>settings.system.backup.prefix</source>
+        <target>Präfix</target>
+      </segment>
+    </unit>
+    <unit id="lRslxr5" name="settings.system.backup.accessKey">
+      <segment state="translated">
+        <source>settings.system.backup.accessKey</source>
+        <target>Zugriffsschlüssel-ID</target>
+      </segment>
+    </unit>
+    <unit id="XB5cW11" name="settings.system.backup.secretKey">
+      <segment state="translated">
+        <source>settings.system.backup.secretKey</source>
+        <target>Geheimer Zugriffsschlüssel</target>
+      </segment>
+    </unit>
+    <unit id="lmGQuWA" name="settings.system.backup.secretKey.help">
+      <segment state="translated">
+        <source>settings.system.backup.secretKey.help</source>
+        <target>Beide Schlüssel werden mit APP_SECRET verschlüsselt. Ein leeres Feld behält den gespeicherten Wert bei.</target>
+      </segment>
+    </unit>
+    <unit id="YBzZ.1a" name="settings.system.backup.pathStyle">
+      <segment state="translated">
+        <source>settings.system.backup.pathStyle</source>
+        <target>Pfadbasierte Adressierung verwenden</target>
+      </segment>
+    </unit>
+    <unit id="hM50Cpg" name="settings.system.backup.hourUtc">
+      <segment state="translated">
+        <source>settings.system.backup.hourUtc</source>
+        <target>Stunde für tägliche Sicherung (UTC)</target>
+      </segment>
+    </unit>
+    <unit id="3DeGdg5" name="settings.system.backup.retentionDays">
+      <segment state="translated">
+        <source>settings.system.backup.retentionDays</source>
+        <target>Aufbewahrung (Tage)</target>
+      </segment>
+    </unit>
+    <unit id="Jyz0.tj" name="settings.system.backup.lastSuccessAt">
+      <segment state="translated">
+        <source>settings.system.backup.lastSuccessAt</source>
+        <target>Letzter erfolgreicher Upload (UTC)</target>
+      </segment>
+    </unit>
+    <unit id="ROsny8L" name="settings.system.backup.lastObject">
+      <segment state="translated">
+        <source>settings.system.backup.lastObject</source>
+        <target>Letztes Archiv</target>
+      </segment>
+    </unit>
+    <unit id="D7wjs9N" name="settings.system.backup.lastError">
+      <segment state="translated">
+        <source>settings.system.backup.lastError</source>
+        <target>Letzter Fehler</target>
+      </segment>
+    </unit>
+    <unit id="O0RO0zG" name="settings.system.backup.intervalHours">
+      <segment state="translated">
+        <source>settings.system.backup.intervalHours</source>
+        <target>Intervall (Stunden)</target>
+      </segment>
+    </unit>
+    <unit id="vcX1jDF" name="settings.system.backup.intervalHours.help">
+      <segment state="translated">
+        <source>settings.system.backup.intervalHours.help</source>
+        <target>1–168 Stunden nach dem letzten erfolgreichen Upload, erster Start sofort. Bei 0 erfolgt die Sicherung täglich zur unten angegebenen UTC-Stunde.</target>
+      </segment>
+    </unit>
+    <unit id="XUiCryV" name="settings.system.backup.includeFiles">
+      <segment state="translated">
+        <source>settings.system.backup.includeFiles</source>
+        <target>Hochgeladene Anhänge einbeziehen</target>
+      </segment>
+    </unit>
+    <unit id="412YAKq" name="settings.system.backup.lastManifest">
+      <segment state="translated">
+        <source>settings.system.backup.lastManifest</source>
+        <target>Letztes Manifest</target>
+      </segment>
+    </unit>
+    <unit id="ax1r5Lw" name="settings.system.backup.prefix.help">
+      <segment state="translated">
+        <source>settings.system.backup.prefix.help</source>
+        <target>Eigenen Ordner verwenden, z. B. backups/partdb. Buchstaben, Ziffern, Punkte, Unterstriche und Bindestriche sind erlaubt. Ordnernamen dürfen nicht mit einem Punkt beginnen.</target>
+      </segment>
+    </unit>
+    <unit id="zOxCVMC" name="settings.system.backup.invalid">
+      <segment state="translated">
+        <source>settings.system.backup.invalid</source>
+        <target>Zum Aktivieren von S3-Sicherungen einen gültigen Wert für dieses Feld eingeben.</target>
+      </segment>
+    </unit>
+    <unit id="OYCTcF_" name="settings.system.backup.status">
+      <segment state="translated">
+        <source>settings.system.backup.status</source>
+        <target>Sicherungsstatus</target>
+      </segment>
+    </unit>
+    <unit id="OfPsRCw" name="settings.system.backup.error.dump">
+      <segment state="translated">
+        <source>settings.system.backup.error.dump</source>
+        <target>Das Sicherungsarchiv konnte nicht erstellt werden.</target>
+      </segment>
+    </unit>
+    <unit id="58MYY8y" name="settings.system.backup.error.upload">
+      <segment state="translated">
+        <source>settings.system.backup.error.upload</source>
+        <target>Archiv oder Manifest konnte nicht zu S3 hochgeladen werden.</target>
+      </segment>
+    </unit>
+    <unit id="nKDCeen" name="settings.system.backup.error.retention">
+      <segment state="translated">
+        <source>settings.system.backup.error.retention</source>
+        <target>Upload erfolgreich, aber abgelaufene Sicherungen konnten nicht gelöscht werden.</target>
+      </segment>
+    </unit>
+    <unit id="qs7npLR" name="settings.system.backup.command">
+      <segment state="translated">
+        <source>settings.system.backup.command</source>
+        <target>Eine Sicherung in den konfigurierten S3-Bucket hochladen</target>
+      </segment>
+    </unit>
+    <unit id="B_3GYmc" name="settings.system.backup.command.due">
+      <segment state="translated">
+        <source>settings.system.backup.command.due</source>
+        <target>Nur ausführen, wenn eine geplante Sicherung fällig ist</target>
+      </segment>
+    </unit>
+    <unit id="gQlPlrK" name="settings.system.backup.command.failed">
+      <segment state="translated">
+        <source>settings.system.backup.command.failed</source>
+        <target>S3-Sicherung fehlgeschlagen. Konfiguration und Status unter Einstellungen → System → Datenbanksicherung prüfen.</target>
+      </segment>
+    </unit>
+    <unit id="uDDg4qG" name="settings.system.backup.command.success">
+      <segment state="translated">
+        <source>settings.system.backup.command.success</source>
+        <target>%key% und das zugehörige Manifest wurden hochgeladen.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

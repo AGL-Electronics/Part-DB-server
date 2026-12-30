@@ -46,4 +46,7 @@ class SystemSettings
 
     #[EmbeddedSettings()]
     public ?HistorySettings $history = null;
+
+    #[EmbeddedSettings]
+    public ?BackupSettings $backup = null;
 }

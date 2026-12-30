@@ -33,6 +33,28 @@ command: `php bin/console partdb:backup --full /path/to/backup/partdb_backup.zip
 It is possible to do only partial backups (config, attachments, or database). See `php bin/console partdb:backup --help`
 for more info about these options.
 
+### Scheduled S3 backups
+
+Backups are off by default. Administrators with permission to change system settings can enable them under
+**Settings → System → Database backup**. Set a unique, stable `APP_SECRET` first. Both keys are encrypted with
+it in the database; blank fields keep existing keys. Re-enter both after rotating `APP_SECRET`.
+Use an existing private bucket, a dedicated prefix, the correct signing region and an HTTPS endpoint without
+a bucket or path. For local testing, MinIO supports `http://minio:9000` with path-style addressing.
+Grant `s3:ListBucket` restricted to that prefix, and `s3:PutObject` and `s3:DeleteObject` only within it.
+
+The Apache and FrankenPHP Docker images check at startup and every 15 minutes. For multiple replicas, leave
+the scheduler running on only one and set `PARTDB_S3_SCHEDULER=false` on the others. Outside Docker, schedule
+`php bin/console partdb:backup:s3 --if-due --no-interaction` as the application user. Omit `--if-due` for
+an immediate backup once enabled. An interval of 1–168 hours starts on the first check; 0 uses the daily UTC hour.
+
+Each run uploads a ZIP (database and optionally attachments) and a JSON manifest with its size and SHA-256 checksum.
+Keep a separate secure copy of configuration files and `APP_SECRET`. Scheduled uploads exclude `.env.local`.
+After both uploads succeed, retention checks only this installation's generated archive and manifest names
+under the configured prefix. Cleanup failures appear in the settings and are retried after the next upload.
+Uploads use a single S3 PUT, so the provider's single-object PUT limit applies. Allow local temporary space
+for the dump and archive. Protect the bucket: the archive itself is not encrypted by Part-DB.
+Test restoration with the scheduler disabled to avoid writing to the original bucket.
+
 ## Backup (manual)
 
 Three parts have to be backed up: The configuration files, which contain the instance-specific options, the

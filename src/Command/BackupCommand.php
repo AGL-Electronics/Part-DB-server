@@ -129,7 +129,7 @@ class BackupCommand extends Command
         }
 
         if (isset($params['port'])) {
-            $dumper->setPort($params['port']);
+            $dumper->setPort((int) $params['port']);
         }
 
         if (isset($params['dbname'])) {
@@ -174,9 +174,10 @@ class BackupCommand extends Command
         if ($platform instanceof AbstractMySQLPlatform) {
             try {
                 $io->note('MySQL database detected. Dump DB to SQL using mysqldump...');
-                $this->runSQLDumper(MySql::create(), $zip, $params);
-            } catch (\Exception $e) {
-                $io->error('Could not dump database: '.$e->getMessage());
+                $dumper = MySql::create()->useSingleTransaction()->useQuick()->skipLockTables()
+                    ->addExtraOption('--no-tablespaces');
+                $this->runSQLDumper($dumper, $zip, $params);
+            } catch (\Exception) {
                 $io->error('This can maybe be fixed by installing the mysqldump binary and adding it to the PATH variable!');
 
                 return false;
@@ -185,8 +186,7 @@ class BackupCommand extends Command
             try {
                 $io->note('PostgreSQL database detected. Dump DB to SQL using pg_dump...');
                 $this->runSQLDumper(PostgreSql::create(), $zip, $params);
-            } catch (\Exception $e) {
-                $io->error('Could not dump database: '.$e->getMessage());
+            } catch (\Exception) {
                 $io->error('This can maybe be fixed by installing the pg_dump binary (with a version at least as new as your PostgreSQL server) and adding it to the PATH variable!');
 
                 return false;
