@@ -161,6 +161,9 @@ You can use the "Placeholders" dropdown in the content editor, to automatically 
 | `[[COMMENT_T]]`        | The plain text version of the comment           |
 | `[[LAST_MODIFIED]]`    | The datetime when the element was last modified | 2/26/16, 5:38 PM       |
 | `[[CREATION_DATE]]`    | The datetime when the element was created       | 2/26/16, 5:38 PM       |
+| `[[CONTAINER_CODE]]`   | Permanent CNT number for a eurobox location     | CNT-000025             |
+| `[[OWNER]]`            | Full name of the location owner                 |                        |
+| `[[OWNER_USERNAME]]`   | Username of the location owner                  |                        |
 
 ## Brother PT-P700 (b-PAC / P-touch bridge)
 
@@ -172,6 +175,8 @@ Editor Lite must be off on the printer. The PT-P700 cannot cut shorter than 24.5
 
 Single parts: use **Generate label** on the part page and pick a P700 profile.
 Several parts: table action **Print to P-touch (30×18 mm)**, or generate labels and click **Print to P-touch**.
+
+Storage locations: **P700 12mm** prints the QR and the location name. **P700 24mm** is for euroboxes and prints the QR, the location name, and a permanent `CNT-000001` container number. The 12 mm location label does not include that number. Generating a 24 mm location label assigns the CNT number if the location does not have one yet.
 
 ## Twig mode
 

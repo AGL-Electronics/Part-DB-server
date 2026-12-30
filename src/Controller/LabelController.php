@@ -53,6 +53,7 @@ use App\Services\ElementTypeNameGenerator;
 use App\Services\LabelSystem\BpacPrintJobFactory;
 use App\Services\LabelSystem\LabelGenerator;
 use App\Services\LabelSystem\PtouchCsvExporter;
+use App\Services\LabelSystem\StorageLocationContainerCodeAllocator;
 use App\Services\Misc\RangeParser;
 use App\Settings\LabelSystem\PrintAgentSettings;
 use Doctrine\ORM\EntityManagerInterface;
@@ -73,6 +74,7 @@ class LabelController extends AbstractController
         private readonly PtouchCsvExporter $ptouchCsvExporter,
         private readonly BpacPrintJobFactory $bpacPrintJobFactory,
         private readonly PrintAgentSettings $printAgentSettings,
+        private readonly StorageLocationContainerCodeAllocator $containerCodeAllocator,
     )
     {
     }
@@ -192,6 +194,8 @@ class LabelController extends AbstractController
                 $this->denyAccessUnlessGranted('read', $target);
             }
 
+            $this->containerCodeAllocator->ensureForLabel($targets, $form_options->getHeight());
+
             if ($targets !== []) {
                 $bpac_job = $this->bpacPrintJobFactory->create(
                     $targets,
@@ -278,6 +282,7 @@ class LabelController extends AbstractController
         $options = $profile instanceof LabelProfile ? $profile->getOptions() : new LabelOptions();
         $width = $request->query->get('width', $options->getWidth());
         $height = $request->query->get('height', $options->getHeight());
+        $this->containerCodeAllocator->ensureForLabel($targets, (float) $height);
         $job = $this->bpacPrintJobFactory->create(
             $targets,
             (float) $width,
@@ -315,6 +320,7 @@ class LabelController extends AbstractController
 
         $width = (float) $request->query->get('width', 30);
         $height = (float) $request->query->get('height', 18);
+        $this->containerCodeAllocator->ensureForLabel($targets, $height);
         $job = $this->bpacPrintJobFactory->create($targets, $width, $height);
         $json = $this->bpacPrintJobFactory->toJson($job);
 

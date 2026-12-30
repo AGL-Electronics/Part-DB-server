@@ -55,6 +55,7 @@ final class BpacPrintJobFactoryTest extends KernelTestCase
 
         $location = new StorageLocation();
         $location->setName('Box A3');
+        $location->setContainerCode('CNT-000025');
 
         $job = $factory->create([$location], 70.0, 12.0, layout: BpacPrintJobFactory::LAYOUT_BESIDE);
 
@@ -68,6 +69,25 @@ final class BpacPrintJobFactoryTest extends KernelTestCase
             BpacPrintJobFactory::LAYOUT_BESIDE,
             BpacPrintJobFactory::layoutForCss('/* label-layout-beside */')
         );
+    }
+
+    public function testBesideBoxLayoutPutsTheContainerCodeInTheDescription(): void
+    {
+        self::bootKernel();
+        $factory = self::getContainer()->get(BpacPrintJobFactory::class);
+
+        $location = new StorageLocation();
+        $location->setName('Eurobox A3');
+        $location->setContainerCode('CNT-000025');
+
+        $job = $factory->create([$location], 80.0, 24.0, layout: BpacPrintJobFactory::LAYOUT_BESIDE);
+
+        $this->assertSame('beside', $job['layout']);
+        $this->assertSame(80.0, $job['width_mm']);
+        $this->assertSame(24.0, $job['height_mm']);
+        $this->assertSame('Eurobox A3', $job['labels'][0]['name']);
+        $this->assertSame('CNT-000025', $job['labels'][0]['description']);
+        $this->assertStringContainsString('/scan/location/', $job['labels'][0]['qr_url']);
     }
 
     public function testTextLayoutKeepsTheDescriptionAndDropsTheQrRole(): void

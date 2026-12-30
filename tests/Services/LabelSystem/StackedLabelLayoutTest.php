@@ -67,6 +67,33 @@ final class StackedLabelLayoutTest extends KernelTestCase
         $this->assertStringContainsString('class="beside-label"', $html);
         $this->assertStringContainsString('beside-name', $html);
         $this->assertStringContainsString('Box A3', $html);
+        $this->assertStringNotContainsString('class="beside-code"', $html);
+        $this->assertStringNotContainsString('CNT-', $html);
+        $this->assertStringNotContainsString('class="stacked-label"', $html);
+    }
+
+    public function testBesideBoxLayoutShowsNameAndContainerCode(): void
+    {
+        $options = new LabelOptions();
+        $options->setSupportedElement(LabelSupportedElement::STORELOCATION);
+        $options->setBarcodeType(BarcodeType::QR);
+        $options->setProcessMode(LabelProcessMode::PLACEHOLDER);
+        $options->setWidth(80.0);
+        $options->setHeight(24.0);
+        $options->setLines(InstallP700LabelProfilesCommand::BESIDE_BOX_LINES);
+        $options->setAdditionalCss('/* '.InstallP700LabelProfilesCommand::BESIDE_MARKER.' */');
+
+        $location = new StorageLocation();
+        $location->setName('Eurobox A3');
+        $location->setContainerCode('CNT-000025');
+
+        $html = $this->service->getLabelHTML($options, [$location]);
+
+        $this->assertStringContainsString('class="beside-label"', $html);
+        $this->assertStringContainsString('beside-name', $html);
+        $this->assertStringContainsString('beside-code', $html);
+        $this->assertStringContainsString('Eurobox A3', $html);
+        $this->assertStringContainsString('CNT-000025', $html);
         $this->assertStringNotContainsString('class="stacked-label"', $html);
     }
 

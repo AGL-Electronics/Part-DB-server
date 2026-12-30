@@ -18,6 +18,7 @@ namespace App\Services\LabelSystem;
 use App\Entity\Base\AbstractDBElement;
 use App\Entity\Contracts\NamedElementInterface;
 use App\Entity\Parts\Part;
+use App\Entity\Parts\StorageLocation;
 use App\Services\LabelSystem\Barcodes\BarcodeContentGenerator;
 
 /**
@@ -52,7 +53,7 @@ final class BpacPrintJobFactory
             $labels[] = [
                 'id' => (string) ($element->getID() ?? 0),
                 'name' => $element instanceof NamedElementInterface ? (string) $element->getName() : '',
-                'description' => $this->plainDescription($element),
+                'description' => $this->plainDescription($element, $heightMm),
                 'qr_url' => $this->barcodeContentGenerator->getURLContent($element),
             ];
         }
@@ -111,8 +112,16 @@ final class BpacPrintJobFactory
         return strlen($this->toProtocolUrl($job)) <= self::MAX_PROTOCOL_LENGTH;
     }
 
-    private function plainDescription(object $element): string
+    private function plainDescription(object $element, float $heightMm): string
     {
+        if ($element instanceof StorageLocation) {
+            if (!StorageLocationContainerCodeAllocator::usesContainerCode($heightMm)) {
+                return '';
+            }
+
+            return (string) ($element->getContainerCode() ?? '');
+        }
+
         if (!$element instanceof Part) {
             return '';
         }

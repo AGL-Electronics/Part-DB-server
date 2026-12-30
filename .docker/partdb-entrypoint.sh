@@ -104,6 +104,8 @@ if [ "$DB_AUTOMIGRATE" = "true" ]; then
         sudo -E -u www-data php bin/console doctrine:migrations:migrate --no-interaction
     fi
 
+    echo "Installing P700 label profiles..."
+    sudo -E -u www-data php bin/console partdb:labels:install-p700 --no-interaction
 fi
 
 # first arg is `-f` or `--some-option` (taken from https://github.com/docker-library/php/blob/master/8.2/bullseye/apache/docker-php-entrypoint)

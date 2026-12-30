@@ -112,8 +112,21 @@ internal static class LabelRenderer
         if (layout.TextDots > 0)
         {
             var textLeft = layout.LeadDots + layout.QrSize + layout.GapDots;
-            var textRect = new Rectangle(textLeft, layout.Padding, layout.TextDots, heightDots - layout.Padding * 2);
-            DrawOneLine(graphics, label.Name, textRect, FontStyle.Bold, StringAlignment.Near, 26f, StringTrimming.None);
+            var textHeight = heightDots - layout.Padding * 2;
+            var code = (label.Description ?? "").Replace('\n', ' ').Replace('\r', ' ').Trim();
+            if (code.Length > 0 && textHeight >= 22)
+            {
+                var nameHeight = (int)Math.Round(textHeight * 0.58);
+                var nameRect = new Rectangle(textLeft, layout.Padding, layout.TextDots, nameHeight);
+                var codeRect = new Rectangle(textLeft, layout.Padding + nameHeight, layout.TextDots, textHeight - nameHeight);
+                DrawOneLine(graphics, label.Name, nameRect, FontStyle.Bold, StringAlignment.Near, 26f, StringTrimming.None);
+                DrawOneLine(graphics, code, codeRect, FontStyle.Regular, StringAlignment.Near, 18f, StringTrimming.None);
+            }
+            else
+            {
+                var textRect = new Rectangle(textLeft, layout.Padding, layout.TextDots, textHeight);
+                DrawOneLine(graphics, label.Name, textRect, FontStyle.Bold, StringAlignment.Near, 26f, StringTrimming.None);
+            }
         }
 
         _ = widthDots;
@@ -132,14 +145,14 @@ internal static class LabelRenderer
         heightDots = Math.Max(heightDots, padding * 2 + 16);
         var qrSize = heightDots - padding * 2;
         var text = (label.Name ?? "").Replace('\n', ' ').Replace('\r', ' ').Trim();
+        var code = (label.Description ?? "").Replace('\n', ' ').Replace('\r', ' ').Trim();
         var textDots = 0;
-        if (text.Length > 0)
+        if (text.Length > 0 || code.Length > 0)
         {
             var fontPx = Math.Min(26f, Math.Max(11f, (heightDots - padding * 2) * 0.62f));
             using var probe = new Bitmap(1200, Math.Max(heightDots, 32), PixelFormat.Format32bppArgb);
             using var graphics = Graphics.FromImage(probe);
             graphics.TextRenderingHint = TextRenderingHint.SingleBitPerPixelGridFit;
-            using var font = new Font("Segoe UI", fontPx, FontStyle.Bold, GraphicsUnit.Pixel);
             using var format = new StringFormat
             {
                 Alignment = StringAlignment.Near,
@@ -147,8 +160,19 @@ internal static class LabelRenderer
                 Trimming = StringTrimming.None,
                 FormatFlags = StringFormatFlags.NoWrap | StringFormatFlags.MeasureTrailingSpaces,
             };
-            var measured = graphics.MeasureString(text, font, new SizeF(2000, heightDots), format);
-            textDots = (int)Math.Ceiling(measured.Width) + (int)Math.Ceiling(fontPx);
+            if (text.Length > 0)
+            {
+                using var font = new Font("Segoe UI", fontPx, FontStyle.Bold, GraphicsUnit.Pixel);
+                var measured = graphics.MeasureString(text, font, new SizeF(2000, heightDots), format);
+                textDots = (int)Math.Ceiling(measured.Width) + (int)Math.Ceiling(fontPx);
+            }
+            if (code.Length > 0)
+            {
+                var codePx = Math.Min(18f, Math.Max(9f, fontPx * 0.72f));
+                using var codeFont = new Font("Segoe UI", codePx, FontStyle.Regular, GraphicsUnit.Pixel);
+                var measuredCode = graphics.MeasureString(code, codeFont, new SizeF(2000, heightDots), format);
+                textDots = Math.Max(textDots, (int)Math.Ceiling(measuredCode.Width) + (int)Math.Ceiling(codePx));
+            }
         }
 
         return new BesideLayout(leadDots, trailDots, padding, gapDots, qrSize, textDots);

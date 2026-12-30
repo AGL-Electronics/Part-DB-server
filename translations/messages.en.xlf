@@ -933,61 +933,61 @@ Sub elements will be moved upwards.</target>
         <target>Download</target>
       </segment>
     </unit>
-    <unit id="label_generator.print" name="label_generator.print">
+    <unit id="hYkmneM" name="label_generator.print">
       <segment state="translated">
         <source>label_generator.print</source>
         <target>Print</target>
       </segment>
     </unit>
-    <unit id="label_generator.print.hint" name="label_generator.print.hint">
+    <unit id="KuJtVtZ" name="label_generator.print.hint">
       <segment state="translated">
         <source>label_generator.print.hint</source>
         <target>Choose the Brother PT-P700, matching 12, 18, or 24 mm tape, and 100% / actual size.</target>
       </segment>
     </unit>
-    <unit id="label_generator.bpac_print" name="label_generator.bpac_print">
+    <unit id="rgNDp9w" name="label_generator.bpac_print">
       <segment state="translated">
         <source>label_generator.bpac_print</source>
         <target>Print to P-touch</target>
       </segment>
     </unit>
-    <unit id="label_generator.bpac_print.hint" name="label_generator.bpac_print.hint">
+    <unit id="pxxjW9e" name="label_generator.bpac_print.hint">
       <segment state="translated">
         <source>label_generator.bpac_print.hint</source>
         <target>Uses the local Part-DB P-touch bridge so the printed tape length matches the size set above. Install PartDbBpacBridge.exe once, and turn Editor Lite off on the PT-P700.</target>
       </segment>
     </unit>
-    <unit id="label_generator.bpac_job" name="label_generator.bpac_job">
+    <unit id="pUA6.Yf" name="label_generator.bpac_job">
       <segment state="translated">
         <source>label_generator.bpac_job</source>
         <target>Download print job</target>
       </segment>
     </unit>
-    <unit id="label_generator.bpac_launch.summary" name="label_generator.bpac_launch.summary">
+    <unit id="CWc8h_T" name="label_generator.bpac_launch.summary">
       <segment state="translated">
         <source>label_generator.bpac_launch.summary</source>
         <target>Sending %labels% label(s) at %width% × %height% mm to the P-touch bridge.</target>
       </segment>
     </unit>
-    <unit id="label_generator.bpac_launch.download_hint" name="label_generator.bpac_launch.download_hint">
+    <unit id="ThtuPnC" name="label_generator.bpac_launch.download_hint">
       <segment state="translated">
         <source>label_generator.bpac_launch.download_hint</source>
         <target>This job is too large for a one-click link. Download the .ptjob file and open it with PartDbBpacBridge.exe.</target>
       </segment>
     </unit>
-    <unit id="label_generator.ptouch_csv" name="label_generator.ptouch_csv">
+    <unit id="DeP6EnH" name="label_generator.ptouch_csv">
       <segment state="translated">
         <source>label_generator.ptouch_csv</source>
         <target>P-touch CSV</target>
       </segment>
     </unit>
-    <unit id="label_generator.ptouch_csv.hint" name="label_generator.ptouch_csv.hint">
+    <unit id="VOli.oY" name="label_generator.ptouch_csv.hint">
       <segment state="translated">
         <source>label_generator.ptouch_csv.hint</source>
         <target>The browser cannot open P-touch Editor. This CSV is for bulk jobs: in P-touch Editor use File → Database → Connect, tick “Header row contains field names”, merge qr_url as a QR Code and name/description as text, then print all records.</target>
       </segment>
     </unit>
-    <unit id="label_generator.preview" name="label_generator.preview">
+    <unit id="7CX2ibo" name="label_generator.preview">
       <segment state="translated">
         <source>label_generator.preview</source>
         <target>Label preview</target>
@@ -2459,13 +2459,13 @@ If you have done this incorrectly or if a computer is no longer trusted, you can
         <target>Scanner</target>
       </segment>
     </unit>
-    <unit id="navbar.stock_count" name="navbar.stock_count">
+    <unit id="x5ft1hc" name="navbar.stock_count">
       <segment state="translated">
         <source>navbar.stock_count</source>
         <target>Stock count</target>
       </segment>
     </unit>
-    <unit id="navbar.create_from_provider" name="navbar.create_from_provider">
+    <unit id="rGxiCuv" name="navbar.create_from_provider">
       <segment state="translated">
         <source>navbar.create_from_provider</source>
         <target>Create from provider</target>
@@ -7743,13 +7743,13 @@ Element 1 -&gt; Element 1.2</target>
         <target>Empty label</target>
       </segment>
     </unit>
-    <unit id="part_list.action.print_bpac" name="part_list.action.print_bpac">
+    <unit id="Feffq5e" name="part_list.action.print_bpac">
       <segment state="translated">
         <source>part_list.action.print_bpac</source>
         <target>Print to P-touch (30×18 mm)</target>
       </segment>
     </unit>
-    <unit id="part_list.action.export_ptouch_csv" name="part_list.action.export_ptouch_csv">
+    <unit id="PmVOESo" name="part_list.action.export_ptouch_csv">
       <segment state="translated">
         <source>part_list.action.export_ptouch_csv</source>
         <target>P-touch CSV (bulk labels)</target>
@@ -9195,6 +9195,18 @@ Element 1 -&gt; Element 1.2</target>
         <target>Owner</target>
       </segment>
     </unit>
+    <unit id="UnfoJQG" name="storelocation.container_code.label">
+      <segment state="translated">
+        <source>storelocation.container_code.label</source>
+        <target>Container number</target>
+      </segment>
+    </unit>
+    <unit id="ngdnQb5" name="storelocation.container_code.help">
+      <segment state="translated">
+        <source>storelocation.container_code.help</source>
+        <target>Assigned when a 24 mm eurobox label is generated. 12 mm location labels do not use this number.</target>
+      </segment>
+    </unit>
     <unit id="lYlHhtl" name="storelocation.part_owner_must_match.label">
       <segment state="translated">
         <source>storelocation.part_owner_must_match.label</source>
@@ -9261,7 +9273,7 @@ Element 1 -&gt; Element 1.2</target>
         <target>In stock less than desired (total amount &lt; min. amount)</target>
       </segment>
     </unit>
-    <unit id="part.filter.onOrder" name="part.filter.onOrder">
+    <unit id="Rbj5599" name="part.filter.onOrder">
       <segment state="translated">
         <source>part.filter.onOrder</source>
         <target>On order (has an order line that is not fully received)</target>
@@ -10361,85 +10373,85 @@ Please note, that you can not impersonate a disabled user. If you try you will g
         <target>Info mode (Decode barcode and show its contents, but do not redirect to part)</target>
       </segment>
     </unit>
-    <unit id="scan_dialog.stocktake_mode" name="scan_dialog.stocktake_mode">
+    <unit id="tpndcFA" name="scan_dialog.stocktake_mode">
       <segment state="translated">
         <source>scan_dialog.stocktake_mode</source>
         <target>Stock count mode</target>
       </segment>
     </unit>
-    <unit id="scan_dialog.stocktake_mode.help" name="scan_dialog.stocktake_mode.help">
+    <unit id="4nfugkd" name="scan_dialog.stocktake_mode.help">
       <segment state="translated">
         <source>scan_dialog.stocktake_mode.help</source>
         <target>After scanning a part or lot label, enter how many are left to set the stock to that amount.</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.start" name="label_scanner.stocktake.start">
+    <unit id="tDtayQO" name="label_scanner.stocktake.start">
       <segment state="translated">
         <source>label_scanner.stocktake.start</source>
         <target>Start stock count</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.active" name="label_scanner.stocktake.active">
+    <unit id="6gtNldZ" name="label_scanner.stocktake.active">
       <segment state="translated">
         <source>label_scanner.stocktake.active</source>
         <target>Stock count mode</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.stop" name="label_scanner.stocktake.stop">
+    <unit id="whfyMUr" name="label_scanner.stocktake.stop">
       <segment state="translated">
         <source>label_scanner.stocktake.stop</source>
         <target>Stop stock count</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.title" name="label_scanner.stocktake.title">
+    <unit id="elchDYD" name="label_scanner.stocktake.title">
       <segment state="translated">
         <source>label_scanner.stocktake.title</source>
         <target>Set stock</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.current" name="label_scanner.stocktake.current">
+    <unit id="jJ4bE0X" name="label_scanner.stocktake.current">
       <segment state="translated">
         <source>label_scanner.stocktake.current</source>
         <target>Currently in stock</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.actual_amount" name="label_scanner.stocktake.actual_amount">
+    <unit id="LkukHX4" name="label_scanner.stocktake.actual_amount">
       <segment state="translated">
         <source>label_scanner.stocktake.actual_amount</source>
         <target>Amount left</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.submit" name="label_scanner.stocktake.submit">
+    <unit id="bZk3zPD" name="label_scanner.stocktake.submit">
       <segment state="translated">
         <source>label_scanner.stocktake.submit</source>
         <target>Set</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.denied" name="label_scanner.stocktake.denied">
+    <unit id="c4bev0z" name="label_scanner.stocktake.denied">
       <segment state="translated">
         <source>label_scanner.stocktake.denied</source>
         <target>You are not allowed to change the stock of this lot.</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.comment" name="label_scanner.stocktake.comment">
+    <unit id="648qtdp" name="label_scanner.stocktake.comment">
       <segment state="translated">
         <source>label_scanner.stocktake.comment</source>
         <target>Stock count via scanner</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.hint" name="label_scanner.stocktake.hint">
+    <unit id="CCABU_P" name="label_scanner.stocktake.hint">
       <segment state="translated">
         <source>label_scanner.stocktake.hint</source>
         <target>Scan a part or lot label, enter how many are left, then scan the next one.</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.scan_another" name="label_scanner.stocktake.scan_another">
+    <unit id="fqC09PI" name="label_scanner.stocktake.scan_another">
       <segment state="translated">
         <source>label_scanner.stocktake.scan_another</source>
         <target>Scan another</target>
       </segment>
     </unit>
-    <unit id="label_scanner.stocktake.need_part" name="label_scanner.stocktake.need_part">
+    <unit id="zem73Aw" name="label_scanner.stocktake.need_part">
       <segment state="translated">
         <source>label_scanner.stocktake.need_part</source>
         <target>Scan a part or lot label to count stock.</target>
@@ -11310,61 +11322,61 @@ Please note, that you can not impersonate a disabled user. If you try you will g
         <target>Pollin.de offers no official API, so this info provider webscrapes the website to extract info. It could break at any time, use it at your own risk.</target>
       </segment>
     </unit>
-    <unit id="lAppPrv" name="settings.ips.lapp">
+    <unit id="dEFycwK" name="settings.ips.lapp">
       <segment state="translated">
         <source>settings.ips.lapp</source>
         <target>LAPP</target>
       </segment>
     </unit>
-    <unit id="lAppHlp" name="settings.ips.lapp.help">
+    <unit id="F89bUyD" name="settings.ips.lapp.help">
       <segment state="translated">
         <source>settings.ips.lapp.help</source>
         <target>Local catalog of LAPP industrial / installation cables. Separate from the halogen-free HAR and automotive ÖLFLEX HEAT 125 catalogs. No live API.</target>
       </segment>
     </unit>
-    <unit id="lAppHfP" name="settings.ips.lapp_halogen_free">
+    <unit id="fhWPtig" name="settings.ips.lapp_halogen_free">
       <segment state="translated">
         <source>settings.ips.lapp_halogen_free</source>
         <target>LAPP Halogen-free</target>
       </segment>
     </unit>
-    <unit id="lAppHfH" name="settings.ips.lapp_halogen_free.help">
+    <unit id="TpqyGIW" name="settings.ips.lapp_halogen_free.help">
       <segment state="translated">
         <source>settings.ips.lapp_halogen_free.help</source>
         <target>Local catalog of standard halogen-free HAR single cores (H05Z-K, H07Z-K, H07Z1-K). Separate from the automotive ÖLFLEX HEAT 125 catalog. No live API.</target>
       </segment>
     </unit>
-    <unit id="lAppAuP" name="settings.ips.lapp_automotive">
+    <unit id="NWahtQX" name="settings.ips.lapp_automotive">
       <segment state="translated">
         <source>settings.ips.lapp_automotive</source>
         <target>LAPP Automotive</target>
       </segment>
     </unit>
-    <unit id="lAppAuH" name="settings.ips.lapp_automotive.help">
+    <unit id="auFAWFO" name="settings.ips.lapp_automotive.help">
       <segment state="translated">
         <source>settings.ips.lapp_automotive.help</source>
         <target>Local catalog of LAPP automotive cables (ÖLFLEX HEAT 125). Separate from the industrial and halogen-free HAR catalogs. No live API.</target>
       </segment>
     </unit>
-    <unit id="ldfPrv" name="settings.ips.landefeld">
+    <unit id="J8gW4B9" name="settings.ips.landefeld">
       <segment state="translated">
         <source>settings.ips.landefeld</source>
         <target>Landefeld</target>
       </segment>
     </unit>
-    <unit id="ldfHlp" name="settings.ips.landefeld.help">
+    <unit id="8vrXJ03" name="settings.ips.landefeld.help">
       <segment state="translated">
         <source>settings.ips.landefeld.help</source>
         <target>Local extract of the Landefeld Atlas 9 Compact catalog (pneumatics, hydraulics, industrial supplies). No live API.</target>
       </segment>
     </unit>
-    <unit id="htnPrv" name="settings.ips.hellermanntyton">
+    <unit id="iYKjiHX" name="settings.ips.hellermanntyton">
       <segment state="translated">
         <source>settings.ips.hellermanntyton</source>
         <target>HellermannTyton</target>
       </segment>
     </unit>
-    <unit id="htnHlp" name="settings.ips.hellermanntyton.help">
+    <unit id="O91i6fh" name="settings.ips.hellermanntyton.help">
       <segment state="translated">
         <source>settings.ips.hellermanntyton.help</source>
         <target>Local extract of HellermannTyton catalogs (heat shrink, cable protection, cable ties and fixings). No live API.</target>
@@ -16112,55 +16124,55 @@ Buerklin-API Authentication server:
         <target>OAuth2 client updated successfully!</target>
       </segment>
     </unit>
-    <unit id="mechanical.traceparts.label" name="settings.ips.traceparts">
+    <unit id="pGlgeTv" name="settings.ips.traceparts">
       <segment state="translated">
         <source>settings.ips.traceparts</source>
         <target>TraceParts</target>
       </segment>
     </unit>
-    <unit id="mechanical.traceparts.help" name="settings.ips.traceparts.help">
+    <unit id="MduW42u" name="settings.ips.traceparts.help">
       <segment state="translated">
         <source>settings.ips.traceparts.help</source>
         <target>Exact part-number lookup for manufacturer CAD catalogs. Enable only when your TraceParts agreement permits catalog syndication into Part-DB.</target>
       </segment>
     </unit>
-    <unit id="mechanical.traceparts.api_key" name="settings.ips.traceparts.api_key">
+    <unit id="NyhKcgi" name="settings.ips.traceparts.api_key">
       <segment state="translated">
         <source>settings.ips.traceparts.api_key</source>
         <target>API key</target>
       </segment>
     </unit>
-    <unit id="mechanical.traceparts.tenant_uid" name="settings.ips.traceparts.tenant_uid">
+    <unit id="6wYftTt" name="settings.ips.traceparts.tenant_uid">
       <segment state="translated">
         <source>settings.ips.traceparts.tenant_uid</source>
         <target>Tenant UID</target>
       </segment>
     </unit>
-    <unit id="mechanical.traceparts.catalog" name="settings.ips.traceparts.catalog">
+    <unit id="ng9wTyB" name="settings.ips.traceparts.catalog">
       <segment state="translated">
         <source>settings.ips.traceparts.catalog</source>
         <target>Catalog label</target>
       </segment>
     </unit>
-    <unit id="mechanical.traceparts.catalog_help" name="settings.ips.traceparts.catalog.help">
+    <unit id="VPZ_JpC" name="settings.ips.traceparts.catalog.help">
       <segment state="translated">
         <source>settings.ips.traceparts.catalog.help</source>
         <target>The catalog label expected by TraceParts' part-number availability endpoint.</target>
       </segment>
     </unit>
-    <unit id="mechanical.traceparts.language" name="settings.ips.traceparts.language">
+    <unit id="H04sdjI" name="settings.ips.traceparts.language">
       <segment state="translated">
         <source>settings.ips.traceparts.language</source>
         <target>Metadata language</target>
       </segment>
     </unit>
-    <unit id="mechanical.traceparts.approved" name="settings.ips.traceparts.approved">
+    <unit id="nIVB1Do" name="settings.ips.traceparts.approved">
       <segment state="translated">
         <source>settings.ips.traceparts.approved</source>
         <target>Catalog syndication is approved</target>
       </segment>
     </unit>
-    <unit id="mechanical.traceparts.approved_help" name="settings.ips.traceparts.approved.help">
+    <unit id="B3XdQQS" name="settings.ips.traceparts.approved.help">
       <segment state="translated">
         <source>settings.ips.traceparts.approved.help</source>
         <target>Confirm that TraceParts has granted permission for this use. Their standard terms restrict storing catalog data without prior written consent.</target>
@@ -16316,607 +16328,607 @@ Buerklin-API Authentication server:
         <target>The info provider this part was created with is not available anymore.</target>
       </segment>
     </unit>
-    <unit id="part_list.action.group.purchasing" name="part_list.action.group.purchasing">
+    <unit id="8FduAAq" name="part_list.action.group.purchasing">
       <segment state="translated">
         <source>part_list.action.group.purchasing</source>
         <target>Order</target>
       </segment>
     </unit>
-    <unit id="part_list.action.make_purchase_order" name="part_list.action.make_purchase_order">
+    <unit id="gqYQ4B4" name="part_list.action.make_purchase_order">
       <segment state="translated">
         <source>part_list.action.make_purchase_order</source>
         <target>Make order</target>
       </segment>
     </unit>
-    <unit id="navbar.purchase_orders" name="navbar.purchase_orders">
+    <unit id="71jD.jc" name="navbar.purchase_orders">
       <segment state="translated">
         <source>navbar.purchase_orders</source>
         <target>Orders</target>
       </segment>
     </unit>
-    <unit id="purchase_order.list.title" name="purchase_order.list.title">
+    <unit id="Ug72m2k" name="purchase_order.list.title">
       <segment state="translated">
         <source>purchase_order.list.title</source>
         <target>Orders</target>
       </segment>
     </unit>
-    <unit id="purchase_order.list.hint" name="purchase_order.list.hint">
+    <unit id="bpvE5mT" name="purchase_order.list.hint">
       <segment state="translated">
         <source>purchase_order.list.hint</source>
         <target>Create a named electrical or mechanical order here, or select parts in the parts table and choose Make order. Current orders are grouped by progress; completed orders are kept in History.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.list.empty" name="purchase_order.list.empty">
+    <unit id="AbitvMQ" name="purchase_order.list.empty">
       <segment state="translated">
         <source>purchase_order.list.empty</source>
         <target>No orders yet.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.name" name="purchase_order.name">
+    <unit id="ReZ3v8n" name="purchase_order.name">
       <segment state="translated">
         <source>purchase_order.name</source>
         <target>Name</target>
       </segment>
     </unit>
-    <unit id="purchase_order.created" name="purchase_order.created">
+    <unit id="u5uJmSc" name="purchase_order.created">
       <segment state="translated">
         <source>purchase_order.created</source>
         <target>Created</target>
       </segment>
     </unit>
-    <unit id="purchase_order.lines" name="purchase_order.lines">
+    <unit id="Ivwo1Uq" name="purchase_order.lines">
       <segment state="translated">
         <source>purchase_order.lines</source>
         <target>Parts</target>
       </segment>
     </unit>
-    <unit id="purchase_order.position" name="purchase_order.position">
+    <unit id="Xftk3i8" name="purchase_order.position">
       <segment state="translated">
         <source>purchase_order.position</source>
         <target>Pos.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.back" name="purchase_order.back">
+    <unit id="aADlsrW" name="purchase_order.back">
       <segment state="translated">
         <source>purchase_order.back</source>
         <target>All orders</target>
       </segment>
     </unit>
-    <unit id="purchase_order.hint" name="purchase_order.hint">
+    <unit id="vwh4xwo" name="purchase_order.hint">
       <segment state="translated">
         <source>purchase_order.hint</source>
         <target>The target is the minimum stock plus 10%, rounded up to the next 5. The order quantity is that target minus what is in stock. Save changes before downloading a supplier file. Press Ordered today when you place the order, and use Check in when parts arrive.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.stock" name="purchase_order.stock">
+    <unit id="At8K325" name="purchase_order.stock">
       <segment state="translated">
         <source>purchase_order.stock</source>
         <target>In stock</target>
       </segment>
     </unit>
-    <unit id="purchase_order.minimum" name="purchase_order.minimum">
+    <unit id="WnaDx7g" name="purchase_order.minimum">
       <segment state="translated">
         <source>purchase_order.minimum</source>
         <target>Minimum</target>
       </segment>
     </unit>
-    <unit id="purchase_order.target" name="purchase_order.target">
+    <unit id="kzuqDTN" name="purchase_order.target">
       <segment state="translated">
         <source>purchase_order.target</source>
         <target>Target</target>
       </segment>
     </unit>
-    <unit id="purchase_order.quantity" name="purchase_order.quantity">
+    <unit id="lkwcHsf" name="purchase_order.quantity">
       <segment state="translated">
         <source>purchase_order.quantity</source>
         <target>Order qty</target>
       </segment>
     </unit>
-    <unit id="purchase_order.no_number" name="purchase_order.no_number">
+    <unit id="Ye2kUQ_" name="purchase_order.no_number">
       <segment state="translated">
         <source>purchase_order.no_number</source>
         <target>No part number</target>
       </segment>
     </unit>
-    <unit id="purchase_order.empty" name="purchase_order.empty">
+    <unit id="a7slYQ." name="purchase_order.empty">
       <segment state="translated">
         <source>purchase_order.empty</source>
         <target>This order has no parts.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.save" name="purchase_order.save">
+    <unit id="IBUTvP6" name="purchase_order.save">
       <segment state="translated">
         <source>purchase_order.save</source>
         <target>Save</target>
       </segment>
     </unit>
-    <unit id="purchase_order.saved" name="purchase_order.saved">
+    <unit id="_LS2hM6" name="purchase_order.saved">
       <segment state="translated">
         <source>purchase_order.saved</source>
         <target>Order saved.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.download_digikey" name="purchase_order.download_digikey">
+    <unit id="4RDNRf7" name="purchase_order.download_digikey">
       <segment state="translated">
         <source>purchase_order.download_digikey</source>
         <target>Download DigiKey file</target>
       </segment>
     </unit>
-    <unit id="purchase_order.download_mouser" name="purchase_order.download_mouser">
+    <unit id="F3IYI2Z" name="purchase_order.download_mouser">
       <segment state="translated">
         <source>purchase_order.download_mouser</source>
         <target>Download Mouser file</target>
       </segment>
     </unit>
-    <unit id="purchase_order.create" name="purchase_order.create">
+    <unit id="0ho.Y.N" name="purchase_order.create">
       <segment state="translated">
         <source>purchase_order.create</source>
         <target>New order</target>
       </segment>
     </unit>
-    <unit id="purchase_order.flash.created" name="purchase_order.flash.created">
+    <unit id="N.FYnQo" name="purchase_order.flash.created">
       <segment state="translated">
         <source>purchase_order.flash.created</source>
         <target>Order created.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.name_optional" name="purchase_order.name_optional">
+    <unit id="SmcI5sJ" name="purchase_order.name_optional">
       <segment state="translated">
         <source>purchase_order.name_optional</source>
         <target>Optional name</target>
       </segment>
     </unit>
-    <unit id="purchase_order.delete" name="purchase_order.delete">
+    <unit id="9vV7_sO" name="purchase_order.delete">
       <segment state="translated">
         <source>purchase_order.delete</source>
         <target>Delete order</target>
       </segment>
     </unit>
-    <unit id="purchase_order.deleted" name="purchase_order.deleted">
+    <unit id="zyTlCwH" name="purchase_order.deleted">
       <segment state="translated">
         <source>purchase_order.deleted</source>
         <target>Order deleted.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.delete.confirm_title" name="purchase_order.delete.confirm_title">
+    <unit id="JldSj.Y" name="purchase_order.delete.confirm_title">
       <segment state="translated">
         <source>purchase_order.delete.confirm_title</source>
         <target>Delete %name%?</target>
       </segment>
     </unit>
-    <unit id="purchase_order.delete.message" name="purchase_order.delete.message">
+    <unit id="TBDZ3RW" name="purchase_order.delete.message">
       <segment state="translated">
         <source>purchase_order.delete.message</source>
         <target>This removes the order. Stock is not changed.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.remove" name="purchase_order.remove">
+    <unit id="vCi2N9h" name="purchase_order.remove">
       <segment state="translated">
         <source>purchase_order.remove</source>
         <target>Remove</target>
       </segment>
     </unit>
-    <unit id="purchase_order.remove.confirm_title" name="purchase_order.remove.confirm_title">
+    <unit id="Eqz58bK" name="purchase_order.remove.confirm_title">
       <segment state="translated">
         <source>purchase_order.remove.confirm_title</source>
         <target>Remove %part%?</target>
       </segment>
     </unit>
-    <unit id="purchase_order.remove.confirm_message" name="purchase_order.remove.confirm_message">
+    <unit id=".X73F8F" name="purchase_order.remove.confirm_message">
       <segment state="translated">
         <source>purchase_order.remove.confirm_message</source>
         <target>This removes the part from the order. Stock is not changed.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.part_removed" name="purchase_order.part_removed">
+    <unit id="gbNFt.h" name="purchase_order.part_removed">
       <segment state="translated">
         <source>purchase_order.part_removed</source>
         <target>Part removed from the order.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.line_missing" name="purchase_order.line_missing">
+    <unit id="J.KFEQU" name="purchase_order.line_missing">
       <segment state="translated">
         <source>purchase_order.line_missing</source>
         <target>That order line could not be found.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.add_part_label" name="purchase_order.add_part_label">
+    <unit id="ycwda9Z" name="purchase_order.add_part_label">
       <segment state="translated">
         <source>purchase_order.add_part_label</source>
         <target>Add a part</target>
       </segment>
     </unit>
-    <unit id="purchase_order.add.action" name="purchase_order.add.action">
+    <unit id="Kke3cJ_" name="purchase_order.add.action">
       <segment state="translated">
         <source>purchase_order.add.action</source>
         <target>Add</target>
       </segment>
     </unit>
-    <unit id="purchase_order.part_added" name="purchase_order.part_added">
+    <unit id="KI630jc" name="purchase_order.part_added">
       <segment state="translated">
         <source>purchase_order.part_added</source>
         <target>Part added to the order.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.part_already" name="purchase_order.part_already">
+    <unit id="Ed91yPh" name="purchase_order.part_already">
       <segment state="translated">
         <source>purchase_order.part_already</source>
         <target>That part is already on this order.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.part_missing" name="purchase_order.part_missing">
+    <unit id="QV_WyYx" name="purchase_order.part_missing">
       <segment state="translated">
         <source>purchase_order.part_missing</source>
         <target>That part could not be found.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.no_parts" name="purchase_order.no_parts">
+    <unit id="0A4SbeL" name="purchase_order.no_parts">
       <segment state="translated">
         <source>purchase_order.no_parts</source>
         <target>Choose a part to add.</target>
       </segment>
     </unit>
-    <unit id="part.info.add_part_to_order" name="part.info.add_part_to_order">
+    <unit id="WwXqHoA" name="part.info.add_part_to_order">
       <segment state="translated">
         <source>part.info.add_part_to_order</source>
         <target>Add this [part] to an order</target>
       </segment>
     </unit>
-    <unit id="purchase_order.add.title" name="purchase_order.add.title">
+    <unit id="P87K5up" name="purchase_order.add.title">
       <segment state="translated">
         <source>purchase_order.add.title</source>
         <target>Add to an order</target>
       </segment>
     </unit>
-    <unit id="purchase_order.add.hint" name="purchase_order.add.hint">
+    <unit id="fAveO6p" name="purchase_order.add.hint">
       <segment state="translated">
         <source>purchase_order.add.hint</source>
         <target>Add the selected parts to an existing order, or create a named electrical or mechanical order.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.add.parts" name="purchase_order.add.parts">
+    <unit id="fbonaiS" name="purchase_order.add.parts">
       <segment state="translated">
         <source>purchase_order.add.parts</source>
         <target>Parts</target>
       </segment>
     </unit>
-    <unit id="purchase_order.add.existing" name="purchase_order.add.existing">
+    <unit id="IERnMvy" name="purchase_order.add.existing">
       <segment state="translated">
         <source>purchase_order.add.existing</source>
         <target>Order</target>
       </segment>
     </unit>
-    <unit id="purchase_order.add.new_option" name="purchase_order.add.new_option">
+    <unit id="8k5FhuK" name="purchase_order.add.new_option">
       <segment state="translated">
         <source>purchase_order.add.new_option</source>
         <target>New order</target>
       </segment>
     </unit>
-    <unit id="purchase_order.add.submit" name="purchase_order.add.submit">
+    <unit id="hqfxvx9" name="purchase_order.add.submit">
       <segment state="translated">
         <source>purchase_order.add.submit</source>
         <target>Add to order</target>
       </segment>
     </unit>
-    <unit id="purchase_order.ordered_on" name="purchase_order.ordered_on">
+    <unit id="b_bHopi" name="purchase_order.ordered_on">
       <segment state="translated">
         <source>purchase_order.ordered_on</source>
         <target>Ordered on</target>
       </segment>
     </unit>
-    <unit id="purchase_order.ordered_on_help" name="purchase_order.ordered_on_help">
+    <unit id="M3Pg_Ch" name="purchase_order.ordered_on_help">
       <segment state="translated">
         <source>purchase_order.ordered_on_help</source>
         <target>Leave this empty until you place the order.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.not_ordered" name="purchase_order.not_ordered">
+    <unit id="flIwZVI" name="purchase_order.not_ordered">
       <segment state="translated">
         <source>purchase_order.not_ordered</source>
         <target>Not ordered</target>
       </segment>
     </unit>
-    <unit id="purchase_order.status" name="purchase_order.status">
+    <unit id="HEphEdl" name="purchase_order.status">
       <segment state="translated">
         <source>purchase_order.status</source>
         <target>Status</target>
       </segment>
     </unit>
-    <unit id="purchase_order.fulfillment.open" name="purchase_order.fulfillment.open">
+    <unit id="sDDKEBh" name="purchase_order.fulfillment.open">
       <segment state="translated">
         <source>purchase_order.fulfillment.open</source>
         <target>Open</target>
       </segment>
     </unit>
-    <unit id="purchase_order.fulfillment.partial" name="purchase_order.fulfillment.partial">
+    <unit id="Y_WLcTv" name="purchase_order.fulfillment.partial">
       <segment state="translated">
         <source>purchase_order.fulfillment.partial</source>
         <target>Partial</target>
       </segment>
     </unit>
-    <unit id="purchase_order.fulfillment.received" name="purchase_order.fulfillment.received">
+    <unit id="t83EJhz" name="purchase_order.fulfillment.received">
       <segment state="translated">
         <source>purchase_order.fulfillment.received</source>
         <target>Received</target>
       </segment>
     </unit>
-    <unit id="purchase_order.received" name="purchase_order.received">
+    <unit id="o17lla2" name="purchase_order.received">
       <segment state="translated">
         <source>purchase_order.received</source>
         <target>Received</target>
       </segment>
     </unit>
-    <unit id="purchase_order.outstanding" name="purchase_order.outstanding">
+    <unit id="9zIU_g4" name="purchase_order.outstanding">
       <segment state="translated">
         <source>purchase_order.outstanding</source>
         <target>Still open</target>
       </segment>
     </unit>
-    <unit id="purchase_order.over_received" name="purchase_order.over_received">
+    <unit id="Zrzffh8" name="purchase_order.over_received">
       <segment state="translated">
         <source>purchase_order.over_received</source>
         <target>More than ordered</target>
       </segment>
     </unit>
-    <unit id="purchase_order.receipts" name="purchase_order.receipts">
+    <unit id="GCA3Hc4" name="purchase_order.receipts">
       <segment state="translated">
         <source>purchase_order.receipts</source>
         <target>Deliveries</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.action" name="purchase_order.check_in.action">
+    <unit id="p133wHQ" name="purchase_order.check_in.action">
       <segment state="translated">
         <source>purchase_order.check_in.action</source>
         <target>Check in</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.title" name="purchase_order.check_in.title">
+    <unit id="7NgvxZV" name="purchase_order.check_in.title">
       <segment state="translated">
         <source>purchase_order.check_in.title</source>
         <target>Check in</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.hint" name="purchase_order.check_in.hint">
+    <unit id="r2xkaIU" name="purchase_order.check_in.hint">
       <segment state="translated">
         <source>purchase_order.check_in.hint</source>
         <target>Mark the parts that arrived, enter how many you got, then review. Stock changes only after you confirm.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.filter.label" name="purchase_order.check_in.filter.label">
+    <unit id="wCfQgnG" name="purchase_order.check_in.filter.label">
       <segment state="translated">
         <source>purchase_order.check_in.filter.label</source>
         <target>Show order lines</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.filter.all" name="purchase_order.check_in.filter.all">
+    <unit id="e5BEjxd" name="purchase_order.check_in.filter.all">
       <segment state="translated">
         <source>purchase_order.check_in.filter.all</source>
         <target>All</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.filter.arrived" name="purchase_order.check_in.filter.arrived">
+    <unit id="J38J2A2" name="purchase_order.check_in.filter.arrived">
       <segment state="translated">
         <source>purchase_order.check_in.filter.arrived</source>
         <target>Arrived</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.filter.missing" name="purchase_order.check_in.filter.missing">
+    <unit id="NiO_Ez3" name="purchase_order.check_in.filter.missing">
       <segment state="translated">
         <source>purchase_order.check_in.filter.missing</source>
         <target>Still missing</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.filter.completed" name="purchase_order.check_in.filter.completed">
+    <unit id="E2OwP1N" name="purchase_order.check_in.filter.completed">
       <segment state="translated">
         <source>purchase_order.check_in.filter.completed</source>
         <target>Already received</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.filter.unavailable" name="purchase_order.check_in.filter.unavailable">
+    <unit id="PBIEYIp" name="purchase_order.check_in.filter.unavailable">
       <segment state="translated">
         <source>purchase_order.check_in.filter.unavailable</source>
         <target>Unavailable</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.bulk.label" name="purchase_order.check_in.bulk.label">
+    <unit id="b3NqDG0" name="purchase_order.check_in.bulk.label">
       <segment state="translated">
         <source>purchase_order.check_in.bulk.label</source>
         <target>Mark shown lines</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.bulk.arrived" name="purchase_order.check_in.bulk.arrived">
+    <unit id="K58m0Qo" name="purchase_order.check_in.bulk.arrived">
       <segment state="translated">
         <source>purchase_order.check_in.bulk.arrived</source>
         <target>All here</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.bulk.missing" name="purchase_order.check_in.bulk.missing">
+    <unit id="treHXto" name="purchase_order.check_in.bulk.missing">
       <segment state="translated">
         <source>purchase_order.check_in.bulk.missing</source>
         <target>All missing</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.status.label" name="purchase_order.check_in.status.label">
+    <unit id="y4kR.H_" name="purchase_order.check_in.status.label">
       <segment state="translated">
         <source>purchase_order.check_in.status.label</source>
         <target>Arrival status</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.status.missing" name="purchase_order.check_in.status.missing">
+    <unit id="29QNxLx" name="purchase_order.check_in.status.missing">
       <segment state="translated">
         <source>purchase_order.check_in.status.missing</source>
         <target>Missing</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.status.arrived" name="purchase_order.check_in.status.arrived">
+    <unit id="tw0msbK" name="purchase_order.check_in.status.arrived">
       <segment state="translated">
         <source>purchase_order.check_in.status.arrived</source>
         <target>Arrived</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.status.completed" name="purchase_order.check_in.status.completed">
+    <unit id="TxCaKIL" name="purchase_order.check_in.status.completed">
       <segment state="translated">
         <source>purchase_order.check_in.status.completed</source>
         <target>Already received</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.include" name="purchase_order.check_in.include">
+    <unit id="KmAQA1s" name="purchase_order.check_in.include">
       <segment state="translated">
         <source>purchase_order.check_in.include</source>
         <target>Arrived</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.received_now" name="purchase_order.check_in.received_now">
+    <unit id="5JJnytf" name="purchase_order.check_in.received_now">
       <segment state="translated">
         <source>purchase_order.check_in.received_now</source>
         <target>Qty received now</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.where" name="purchase_order.check_in.where">
+    <unit id="5NzZ5W2" name="purchase_order.check_in.where">
       <segment state="translated">
         <source>purchase_order.check_in.where</source>
         <target>Stock lot</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.comment" name="purchase_order.check_in.comment">
+    <unit id="vWMjXjx" name="purchase_order.check_in.comment">
       <segment state="translated">
         <source>purchase_order.check_in.comment</source>
         <target>Comment</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.review" name="purchase_order.check_in.review">
+    <unit id="VU3B1pu" name="purchase_order.check_in.review">
       <segment state="translated">
         <source>purchase_order.check_in.review</source>
         <target>Review</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.review_title" name="purchase_order.check_in.review_title">
+    <unit id="QDGb0Ji" name="purchase_order.check_in.review_title">
       <segment state="translated">
         <source>purchase_order.check_in.review_title</source>
         <target>Confirm check-in</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.review_hint" name="purchase_order.check_in.review_hint">
+    <unit id="BffNojW" name="purchase_order.check_in.review_hint">
       <segment state="translated">
         <source>purchase_order.check_in.review_hint</source>
         <target>Stock will be updated with the comment below. Nothing has changed yet.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.confirm" name="purchase_order.check_in.confirm">
+    <unit id="Ba6Q6zn" name="purchase_order.check_in.confirm">
       <segment state="translated">
         <source>purchase_order.check_in.confirm</source>
         <target>Confirm and update stock</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.back" name="purchase_order.check_in.back">
+    <unit id="gowytdp" name="purchase_order.check_in.back">
       <segment state="translated">
         <source>purchase_order.check_in.back</source>
         <target>Back</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.choose_lot_option" name="purchase_order.check_in.choose_lot_option">
+    <unit id="OH9bxRU" name="purchase_order.check_in.choose_lot_option">
       <segment state="translated">
         <source>purchase_order.check_in.choose_lot_option</source>
         <target>Choose a lot</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.choose_location_option" name="purchase_order.check_in.choose_location_option">
+    <unit id="VRi6PmU" name="purchase_order.check_in.choose_location_option">
       <segment state="translated">
         <source>purchase_order.check_in.choose_location_option</source>
         <target>Choose a location</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.missing_stock_title" name="purchase_order.check_in.missing_stock_title">
+    <unit id="QXxE6G1" name="purchase_order.check_in.missing_stock_title">
       <segment state="translated">
         <source>purchase_order.check_in.missing_stock_title</source>
         <target>Continue without adding all stock?</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.missing_stock_message" name="purchase_order.check_in.missing_stock_message">
+    <unit id="ytbClFe" name="purchase_order.check_in.missing_stock_message">
       <segment state="translated">
         <source>purchase_order.check_in.missing_stock_message</source>
         <target>Parts without a storage location: %count%. Stock will not be added for those parts. Set a storage location and check them in again.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.stock_skipped" name="purchase_order.check_in.stock_skipped">
+    <unit id="BQv93JQ" name="purchase_order.check_in.stock_skipped">
       <segment state="translated">
         <source>purchase_order.check_in.stock_skipped</source>
         <target>Stock not updated (no storage location)</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.stock_skipped_warning" name="purchase_order.check_in.stock_skipped_warning">
+    <unit id="amynTnK" name="purchase_order.check_in.stock_skipped_warning">
       <segment state="translated">
         <source>purchase_order.check_in.stock_skipped_warning</source>
         <target>Parts without a storage location: %count%. Stock was not updated for those parts. Set a storage location and check them in again.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.default_comment" name="purchase_order.check_in.default_comment">
+    <unit id="yGdigkr" name="purchase_order.check_in.default_comment">
       <segment state="translated">
         <source>purchase_order.check_in.default_comment</source>
         <target>Checked in from order %name%</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.new_lot" name="purchase_order.check_in.new_lot">
+    <unit id="s.W3s.K" name="purchase_order.check_in.new_lot">
       <segment state="translated">
         <source>purchase_order.check_in.new_lot</source>
         <target>New lot at %location%</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.empty_order" name="purchase_order.check_in.empty_order">
+    <unit id="XQHwoqg" name="purchase_order.check_in.empty_order">
       <segment state="translated">
         <source>purchase_order.check_in.empty_order</source>
         <target>Add parts before checking this order in.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.none_selected" name="purchase_order.check_in.none_selected">
+    <unit id="s_0FAy." name="purchase_order.check_in.none_selected">
       <segment state="translated">
         <source>purchase_order.check_in.none_selected</source>
         <target>Mark at least one part as arrived.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.invalid_quantity" name="purchase_order.check_in.invalid_quantity">
+    <unit id="vdjQkeq" name="purchase_order.check_in.invalid_quantity">
       <segment state="translated">
         <source>purchase_order.check_in.invalid_quantity</source>
         <target>Enter a quantity above zero for %part%.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.invalid_line" name="purchase_order.check_in.invalid_line">
+    <unit id="MCzrAYy" name="purchase_order.check_in.invalid_line">
       <segment state="translated">
         <source>purchase_order.check_in.invalid_line</source>
         <target>That part is not on this order.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.choose_lot" name="purchase_order.check_in.choose_lot">
+    <unit id="oqbh66f" name="purchase_order.check_in.choose_lot">
       <segment state="translated">
         <source>purchase_order.check_in.choose_lot</source>
         <target>Choose a stock lot for %part%.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.choose_location" name="purchase_order.check_in.choose_location">
+    <unit id="dtffFec" name="purchase_order.check_in.choose_location">
       <segment state="translated">
         <source>purchase_order.check_in.choose_location</source>
         <target>Choose a storage location for %part%.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.no_location" name="purchase_order.check_in.no_location">
+    <unit id="qKCc63O" name="purchase_order.check_in.no_location">
       <segment state="translated">
         <source>purchase_order.check_in.no_location</source>
         <target>No storage location can take %part%.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.lot_rejected" name="purchase_order.check_in.lot_rejected">
+    <unit id="B1aWmN2" name="purchase_order.check_in.lot_rejected">
       <segment state="translated">
         <source>purchase_order.check_in.lot_rejected</source>
         <target>%part% cannot be added to that stock lot.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.denied" name="purchase_order.check_in.denied">
+    <unit id="XLy47er" name="purchase_order.check_in.denied">
       <segment state="translated">
         <source>purchase_order.check_in.denied</source>
         <target>You cannot add stock for %part%.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.confirmed" name="purchase_order.check_in.confirmed">
+    <unit id="DVJgRJ9" name="purchase_order.check_in.confirmed">
       <segment state="translated">
         <source>purchase_order.check_in.confirmed</source>
         <target>Stock was updated.</target>
@@ -17528,337 +17540,337 @@ Buerklin-API Authentication server:
         <target>Stock retrieved from the info provider at: %datetime%</target>
       </segment>
     </unit>
-    <unit id="purchase_order.number" name="purchase_order.number">
+    <unit id="oYtXmcO" name="purchase_order.number">
       <segment state="translated">
         <source>purchase_order.number</source>
         <target>PO number</target>
       </segment>
     </unit>
-    <unit id="purchase_order.kind" name="purchase_order.kind">
+    <unit id="2dGTlad" name="purchase_order.kind">
       <segment state="translated">
         <source>purchase_order.kind</source>
         <target>Order type</target>
       </segment>
     </unit>
-    <unit id="purchase_order.kind.all" name="purchase_order.kind.all">
+    <unit id="MFa8Emj" name="purchase_order.kind.all">
       <segment state="translated">
         <source>purchase_order.kind.all</source>
         <target>All</target>
       </segment>
     </unit>
-    <unit id="purchase_order.kind.elec" name="purchase_order.kind.elec">
+    <unit id="EdPxekz" name="purchase_order.kind.elec">
       <segment state="translated">
         <source>purchase_order.kind.elec</source>
         <target>Electrical</target>
       </segment>
     </unit>
-    <unit id="purchase_order.kind.mech" name="purchase_order.kind.mech">
+    <unit id="E7CEjX6" name="purchase_order.kind.mech">
       <segment state="translated">
         <source>purchase_order.kind.mech</source>
         <target>Mechanical</target>
       </segment>
     </unit>
-    <unit id="purchase_order.list.current" name="purchase_order.list.current">
+    <unit id="NiL3r6d" name="purchase_order.list.current">
       <segment state="translated">
         <source>purchase_order.list.current</source>
         <target>Current</target>
       </segment>
     </unit>
-    <unit id="purchase_order.list.history" name="purchase_order.list.history">
+    <unit id="mBoMJq3" name="purchase_order.list.history">
       <segment state="translated">
         <source>purchase_order.list.history</source>
         <target>History</target>
       </segment>
     </unit>
-    <unit id="purchase_order.name_required" name="purchase_order.name_required">
+    <unit id="dQPescN" name="purchase_order.name_required">
       <segment state="translated">
         <source>purchase_order.name_required</source>
         <target>Enter a name for the order.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.mark_ordered" name="purchase_order.mark_ordered">
+    <unit id="MLi.Jgn" name="purchase_order.mark_ordered">
       <segment state="translated">
         <source>purchase_order.mark_ordered</source>
         <target>Ordered today</target>
       </segment>
     </unit>
-    <unit id="part.new.add_to_order.title" name="part.new.add_to_order.title">
+    <unit id="DER4ymI" name="part.new.add_to_order.title">
       <segment state="translated">
         <source>part.new.add_to_order.title</source>
         <target>Add to an order (optional)</target>
       </segment>
     </unit>
-    <unit id="part.new.add_to_order.order" name="part.new.add_to_order.order">
+    <unit id="DC4xP7h" name="part.new.add_to_order.order">
       <segment state="translated">
         <source>part.new.add_to_order.order</source>
         <target>Order</target>
       </segment>
     </unit>
-    <unit id="part.new.add_to_order.none" name="part.new.add_to_order.none">
+    <unit id="jGY8BDh" name="part.new.add_to_order.none">
       <segment state="translated">
         <source>part.new.add_to_order.none</source>
         <target>Don't add to an order</target>
       </segment>
     </unit>
-    <unit id="part.new.add_to_order.new" name="part.new.add_to_order.new">
+    <unit id="HXEtVmd" name="part.new.add_to_order.new">
       <segment state="translated">
         <source>part.new.add_to_order.new</source>
         <target>New order…</target>
       </segment>
     </unit>
-    <unit id="part.new.add_to_order.kind" name="part.new.add_to_order.kind">
+    <unit id="Zlck.x7" name="part.new.add_to_order.kind">
       <segment state="translated">
         <source>part.new.add_to_order.kind</source>
         <target>Order type</target>
       </segment>
     </unit>
-    <unit id="part.new.add_to_order.quantity_auto" name="part.new.add_to_order.quantity_auto">
+    <unit id="CmI2jYU" name="part.new.add_to_order.quantity_auto">
       <segment state="translated">
         <source>part.new.add_to_order.quantity_auto</source>
         <target>Automatic</target>
       </segment>
     </unit>
-    <unit id="part.new.add_to_order.help" name="part.new.add_to_order.help">
+    <unit id="mIC95Ui" name="part.new.add_to_order.help">
       <segment state="translated">
         <source>part.new.add_to_order.help</source>
         <target>After saving, the new part is added to the chosen order. Leave the quantity empty to order enough to reach the minimum stock plus 10% (at least 1).</target>
       </segment>
     </unit>
-    <unit id="part.new.add_to_order.done" name="part.new.add_to_order.done">
+    <unit id="25tyGaD" name="part.new.add_to_order.done">
       <segment state="translated">
         <source>part.new.add_to_order.done</source>
         <target>The part was added to order %order%.</target>
       </segment>
     </unit>
-    <unit id="part.new.add_to_order.failed" name="part.new.add_to_order.failed">
+    <unit id="PYZJO6f" name="part.new.add_to_order.failed">
       <segment state="translated">
         <source>part.new.add_to_order.failed</source>
         <target>The part was saved, but could not be added to the order. Enter a name for a new order or choose an open one.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.search.label" name="purchase_order.search.label">
+    <unit id="XBjf1XE" name="purchase_order.search.label">
       <segment state="translated">
         <source>purchase_order.search.label</source>
         <target>Search this order</target>
       </segment>
     </unit>
-    <unit id="purchase_order.search.placeholder" name="purchase_order.search.placeholder">
+    <unit id="zlRKL9P" name="purchase_order.search.placeholder">
       <segment state="translated">
         <source>purchase_order.search.placeholder</source>
         <target>Search by name, IPN, supplier or part number, position…</target>
       </segment>
     </unit>
-    <unit id="purchase_order.on_other_orders.title" name="purchase_order.on_other_orders.title">
+    <unit id=".jijNw5" name="purchase_order.on_other_orders.title">
       <segment state="translated">
         <source>purchase_order.on_other_orders.title</source>
         <target>This part is already on another open order. Make sure you are not ordering it twice:</target>
       </segment>
     </unit>
-    <unit id="purchase_order.on_other_orders.item" name="purchase_order.on_other_orders.item">
+    <unit id="FIHzPPL" name="purchase_order.on_other_orders.item">
       <segment state="translated">
         <source>purchase_order.on_other_orders.item</source>
         <target>%order% (%quantity% still to arrive)</target>
       </segment>
     </unit>
-    <unit id="purchase_order.on_other_orders.flash" name="purchase_order.on_other_orders.flash">
+    <unit id="0gx665y" name="purchase_order.on_other_orders.flash">
       <segment state="translated">
         <source>purchase_order.on_other_orders.flash</source>
         <target>%part% is also on other open orders: %orders%. Remove it again if this is a duplicate.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.on_other_orders.summary" name="purchase_order.on_other_orders.summary">
+    <unit id="TRgheGH" name="purchase_order.on_other_orders.summary">
       <segment state="translated">
         <source>purchase_order.on_other_orders.summary</source>
         <target>%count% of these parts are already on an open order (marked below). Make sure you are not ordering them twice.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.search.action" name="purchase_order.search.action">
+    <unit id="AeA7PLb" name="purchase_order.search.action">
       <segment state="translated">
         <source>purchase_order.search.action</source>
         <target>Search</target>
       </segment>
     </unit>
-    <unit id="purchase_order.search.clear" name="purchase_order.search.clear">
+    <unit id="lGs0rpH" name="purchase_order.search.clear">
       <segment state="translated">
         <source>purchase_order.search.clear</source>
         <target>Clear search</target>
       </segment>
     </unit>
-    <unit id="purchase_order.search.count" name="purchase_order.search.count">
+    <unit id="Hed7rpk" name="purchase_order.search.count">
       <segment state="translated">
         <source>purchase_order.search.count</source>
         <target>%count% of %total% lines</target>
       </segment>
     </unit>
-    <unit id="part.info.on_order" name="part.info.on_order">
+    <unit id="AQTG0iT" name="part.info.on_order">
       <segment state="translated">
         <source>part.info.on_order</source>
         <target>On order: %order% (%quantity% open)</target>
       </segment>
     </unit>
-    <unit id="purchase_order.receive_external.action" name="purchase_order.receive_external.action">
+    <unit id="bRhU.GK" name="purchase_order.receive_external.action">
       <segment state="translated">
         <source>purchase_order.receive_external.action</source>
         <target>Mark non-database items as received</target>
       </segment>
     </unit>
-    <unit id="purchase_order.receive_external.confirm_title" name="purchase_order.receive_external.confirm_title">
+    <unit id="1fDSoxI" name="purchase_order.receive_external.confirm_title">
       <segment state="translated">
         <source>purchase_order.receive_external.confirm_title</source>
         <target>Mark non-database items as received?</target>
       </segment>
     </unit>
-    <unit id="purchase_order.receive_external.confirm_message" name="purchase_order.receive_external.confirm_message">
+    <unit id="oBs99Fr" name="purchase_order.receive_external.confirm_message">
       <segment state="translated">
         <source>purchase_order.receive_external.confirm_message</source>
         <target>%count% line(s) that are not in the database will be marked as fully received. No stock is booked for them. This cannot be undone.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.receive_external.comment" name="purchase_order.receive_external.comment">
+    <unit id="8N4BAaO" name="purchase_order.receive_external.comment">
       <segment state="translated">
         <source>purchase_order.receive_external.comment</source>
         <target>Non-database items received for order %name%</target>
       </segment>
     </unit>
-    <unit id="purchase_order.receive_external.done" name="purchase_order.receive_external.done">
+    <unit id="_GzF9Cx" name="purchase_order.receive_external.done">
       <segment state="translated">
         <source>purchase_order.receive_external.done</source>
         <target>Non-database items were marked as received.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.receive_external.none" name="purchase_order.receive_external.none">
+    <unit id="1ZcRcte" name="purchase_order.receive_external.none">
       <segment state="translated">
         <source>purchase_order.receive_external.none</source>
         <target>There are no open non-database items on this order.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.supplier" name="purchase_order.supplier">
+    <unit id="G99Qmtc" name="purchase_order.supplier">
       <segment state="translated">
         <source>purchase_order.supplier</source>
         <target>Supplier</target>
       </segment>
     </unit>
-    <unit id="purchase_order.download_supplier" name="purchase_order.download_supplier">
+    <unit id="tk.Xh6n" name="purchase_order.download_supplier">
       <segment state="translated">
         <source>purchase_order.download_supplier</source>
         <target>Download supplier file</target>
       </segment>
     </unit>
-    <unit id="purchase_order.supplier_missing" name="purchase_order.supplier_missing">
+    <unit id="u0MtdqM" name="purchase_order.supplier_missing">
       <segment state="translated">
         <source>purchase_order.supplier_missing</source>
         <target>Choose a supplier.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.supplier_part_number" name="purchase_order.supplier_part_number">
+    <unit id="IjYYYtA" name="purchase_order.supplier_part_number">
       <segment state="translated">
         <source>purchase_order.supplier_part_number</source>
         <target>Supplier part number</target>
       </segment>
     </unit>
-    <unit id="purchase_order.not_in_database" name="purchase_order.not_in_database">
+    <unit id="jePqYi5" name="purchase_order.not_in_database">
       <segment state="translated">
         <source>purchase_order.not_in_database</source>
         <target>Not in database</target>
       </segment>
     </unit>
-    <unit id="purchase_order.add.database_part" name="purchase_order.add.database_part">
+    <unit id="Ed34vZW" name="purchase_order.add.database_part">
       <segment state="translated">
         <source>purchase_order.add.database_part</source>
         <target>Add from the database</target>
       </segment>
     </unit>
-    <unit id="purchase_order.add.external_part" name="purchase_order.add.external_part">
+    <unit id="fVlaSJb" name="purchase_order.add.external_part">
       <segment state="translated">
         <source>purchase_order.add.external_part</source>
         <target>Add a part not in the database</target>
       </segment>
     </unit>
-    <unit id="purchase_order.external_name" name="purchase_order.external_name">
+    <unit id="rghhOfG" name="purchase_order.external_name">
       <segment state="translated">
         <source>purchase_order.external_name</source>
         <target>Part name or description</target>
       </segment>
     </unit>
-    <unit id="purchase_order.create_part.name" name="purchase_order.create_part.name">
+    <unit id="2Mk1AfY" name="purchase_order.create_part.name">
       <segment state="translated">
         <source>purchase_order.create_part.name</source>
         <target>Part name</target>
       </segment>
     </unit>
-    <unit id="purchase_order.create_part.category_label" name="purchase_order.create_part.category_label">
+    <unit id="Hf.Piqf" name="purchase_order.create_part.category_label">
       <segment state="translated">
         <source>purchase_order.create_part.category_label</source>
         <target>Category</target>
       </segment>
     </unit>
-    <unit id="purchase_order.create_part.action" name="purchase_order.create_part.action">
+    <unit id="jWAJOS3" name="purchase_order.create_part.action">
       <segment state="translated">
         <source>purchase_order.create_part.action</source>
         <target>Add to database</target>
       </segment>
     </unit>
-    <unit id="purchase_order.create_part.missing" name="purchase_order.create_part.missing">
+    <unit id="Fhi2XMT" name="purchase_order.create_part.missing">
       <segment state="translated">
         <source>purchase_order.create_part.missing</source>
         <target>That external order line could not be found.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.create_part.category" name="purchase_order.create_part.category">
+    <unit id="ShZZj1f" name="purchase_order.create_part.category">
       <segment state="translated">
         <source>purchase_order.create_part.category</source>
         <target>Choose a category for the new part.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.create_part.denied" name="purchase_order.create_part.denied">
+    <unit id="sifwU8v" name="purchase_order.create_part.denied">
       <segment state="translated">
         <source>purchase_order.create_part.denied</source>
         <target>You cannot create parts.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.create_part.done" name="purchase_order.create_part.done">
+    <unit id="NHTp_C2" name="purchase_order.create_part.done">
       <segment state="translated">
         <source>purchase_order.create_part.done</source>
         <target>The part was added to the database and linked to this order.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.not_arrived" name="purchase_order.check_in.not_arrived">
+    <unit id="Z8rFl_J" name="purchase_order.check_in.not_arrived">
       <segment state="translated">
         <source>purchase_order.check_in.not_arrived</source>
         <target>Not arrived</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.add_to_database_first" name="purchase_order.check_in.add_to_database_first">
+    <unit id="ZccMC6c" name="purchase_order.check_in.add_to_database_first">
       <segment state="translated">
         <source>purchase_order.check_in.add_to_database_first</source>
         <target>Add to database first</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.external_not_available" name="purchase_order.check_in.external_not_available">
+    <unit id="qAnV1v0" name="purchase_order.check_in.external_not_available">
       <segment state="translated">
         <source>purchase_order.check_in.external_not_available</source>
         <target>This external line cannot be checked in until it is added to the database.</target>
       </segment>
     </unit>
-    <unit id="purchase_order.check_in.not_in_database" name="purchase_order.check_in.not_in_database">
+    <unit id="tYhdX.M" name="purchase_order.check_in.not_in_database">
       <segment state="translated">
         <source>purchase_order.check_in.not_in_database</source>
         <target>Add %part% to the database before checking it in.</target>
       </segment>
     </unit>
-    <unit id="log.type.purchase_order" name="log.type.purchase_order">
+    <unit id="ijFsr6L" name="log.type.purchase_order">
       <segment state="translated">
         <source>log.type.purchase_order</source>
         <target>Purchase order</target>
       </segment>
     </unit>
-    <unit id="log.purchase_order.created" name="log.purchase_order.created">
+    <unit id="bL.OOrR" name="log.purchase_order.created">
       <segment state="translated">
         <source>log.purchase_order.created</source>
         <target>Created this order</target>
       </segment>
     </unit>
-    <unit id="log.purchase_order.added" name="log.purchase_order.added">
+    <unit id="YgrhPsg" name="log.purchase_order.added">
       <segment state="translated">
         <source>log.purchase_order.added</source>
         <target>Added %quantity% × %label%</target>
