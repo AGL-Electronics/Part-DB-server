@@ -25,7 +25,6 @@ namespace App\Services\Trees;
 use App\Entity\Base\AbstractDBElement;
 use App\Entity\Base\AbstractNamedDBElement;
 use App\Entity\Base\AbstractStructuralDBElement;
-use App\Entity\Parts\Category;
 use App\Entity\ProjectSystem\Project;
 use App\Exceptions\EntityNotSupportedException;
 use App\Helpers\Trees\TreeViewNode;
@@ -188,10 +187,6 @@ class TreeViewGenerator
             $generic = [$root_node];
         }
 
-        if ($class === Category::class) {
-            $this->expandCategoryGroupingNodes($generic);
-        }
-
         return array_merge($head, $generic);
     }
 
@@ -261,42 +256,7 @@ class TreeViewGenerator
             return $tree;
         }
 
-        $grouped = array_merge($head, $this->applyAlphabeticalGrouping($entityNodes, 1));
-        if ($class === Category::class) {
-            $this->expandCategoryGroupingNodes($grouped);
-        }
-
-        return $grouped;
-    }
-
-    /**
-     * Open the Electrical and Mechanical grouping categories so their direct children
-     * stay visible, matching the current first-level category list. Nested categories
-     * such as cable cross-sections stay collapsed until the user expands them.
-     *
-     * @param  TreeViewNode[]  $nodes
-     */
-    private function expandCategoryGroupingNodes(array $nodes): void
-    {
-        foreach ($nodes as $node) {
-            $children = $node->getNodes();
-            if ($children === null || $children === []) {
-                continue;
-            }
-
-            if ($this->isCategoryGroupingNode($node)) {
-                $node->setExpanded(true);
-            }
-
-            $this->expandCategoryGroupingNodes($children);
-        }
-    }
-
-    private function isCategoryGroupingNode(TreeViewNode $node): bool
-    {
-        $name = mb_strtolower(trim($node->getText()));
-
-        return $name === 'electrical' || $name === 'mechanical';
+        return array_merge($head, $this->applyAlphabeticalGrouping($entityNodes, 1));
     }
 
     /**

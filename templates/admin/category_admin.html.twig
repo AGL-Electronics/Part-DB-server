@@ -14,6 +14,10 @@
     {% trans %}category.new{% endtrans %}
 {% endblock %}
 
+{% block additional_controls %}
+    {{ form_row(form.expanded_by_default) }}
+{% endblock %}
+
 {% block additional_panes %}
     <div class="tab-pane" id="home_options">
         {{ form_row(form.disable_footprints) }}

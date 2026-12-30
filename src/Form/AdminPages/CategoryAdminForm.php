@@ -46,6 +46,13 @@ class CategoryAdminForm extends AbstractType
         $entity = $options['data'];
         $is_new = null === $entity->getID();
 
+        $builder->add('expanded_by_default', CheckboxType::class, [
+            'required' => false,
+            'label' => 'category.edit.expanded_by_default',
+            'help' => 'category.edit.expanded_by_default.help',
+            'disabled' => !$this->security->isGranted($is_new ? 'create' : 'edit', $entity),
+        ]);
+
         $builder->add('disable_footprints', CheckboxType::class, [
             'required' => false,
             'label' => 'category.edit.disable_footprints',

@@ -4537,6 +4537,18 @@ Wenn Sie dies fehlerhafterweise gemacht haben oder ein Computer nicht mehr vertr
         <target>Speichern</target>
       </segment>
     </unit>
+    <unit id="wk1dRuZ" name="category.edit.expanded_by_default">
+      <segment state="translated">
+        <source>category.edit.expanded_by_default</source>
+        <target>Standardmäßig aufklappen</target>
+      </segment>
+    </unit>
+    <unit id="A6as7g0" name="category.edit.expanded_by_default.help">
+      <segment state="translated">
+        <source>category.edit.expanded_by_default.help</source>
+        <target>Beim Öffnen des Baums die direkten Unterkategorien anzeigen. Jede Unterkategorie hat ihre eigene Einstellung. Die Kategorie lässt sich weiterhin einklappen.</target>
+      </segment>
+    </unit>
     <unit id="3U7Agm7" name="category.edit.disable_footprints">
       <notes>
         <note priority="1">obsolete</note>

@@ -24,6 +24,7 @@ namespace App\Repository;
 
 use App\Entity\Base\AbstractStructuralDBElement;
 use App\Entity\AlternativeNames\AbstractAlternativeName;
+use App\Entity\Parts\Category;
 use App\Helpers\Trees\StructuralDBElementIterator;
 use App\Helpers\Trees\TreeViewNode;
 use RecursiveIteratorIterator;
@@ -153,6 +154,9 @@ class StructuralDBElementRepository extends AttachmentContainingDBElementReposit
             //Make a recursive call to find all children nodes
             $children = $this->getGenericNodeTree($entity);
             $node = new TreeViewNode($entity->getName(), null, $children);
+            if ($children !== [] && $entity instanceof Category && $entity->isExpandedByDefault()) {
+                $node->setExpanded(true);
+            }
             //Set the ID of this entity to later be able to reconstruct the URL
             $node->setId($entity->getID());
             $result[] = $node;
