@@ -25,6 +25,7 @@ namespace App\Tests\Services\Trees;
 use PHPUnit\Framework\Attributes\Group;
 use App\Entity\Attachments\AttachmentType;
 use App\Entity\Parts\Category;
+use App\Entity\Parts\StorageLocation;
 use App\Helpers\Trees\TreeViewNode;
 use App\Services\Trees\TreeViewGenerator;
 use Doctrine\ORM\EntityManagerInterface;
@@ -117,6 +118,80 @@ final class TreeViewGeneratorTest extends WebTestCase
         $this->assertNull($tree[0]->getState());
         //Only second element must be selected
         $this->assertTrue($tree[1]->getState()->getSelected());
+    }
+
+    public function testCurrentCategoryNodesStayCollapsedByDefault(): void
+    {
+        $tree = $this->service->getTreeView(Category::class, null, 'list_parts_root');
+
+        $this->assertCount(1, $tree);
+        $this->assertTrue($tree[0]->getState()->getExpanded());
+
+        $node1 = $tree[0]->getNodes()[0];
+        $this->assertSame('Node 1', $node1->getText());
+        $this->assertNull($node1->getState());
+        $this->assertNull($node1->getNodes()[0]->getState());
+    }
+
+    public function testElectricalAndMechanicalGroupingCategoriesAreExpandedByDefault(): void
+    {
+        $electrical = new Category();
+        $electrical->setName('Electrical');
+        $cables = new Category();
+        $cables->setName('Cables');
+        $cables->setParent($electrical);
+        $crossSection = new Category();
+        $crossSection->setName('1.5 mm');
+        $crossSection->setParent($cables);
+
+        $mechanical = new Category();
+        $mechanical->setName('Mechanical');
+        $fasteners = new Category();
+        $fasteners->setName('Fasteners');
+        $fasteners->setParent($mechanical);
+
+        $this->em->persist($electrical);
+        $this->em->persist($cables);
+        $this->em->persist($crossSection);
+        $this->em->persist($mechanical);
+        $this->em->persist($fasteners);
+        $this->em->flush();
+
+        $tree = $this->service->getTreeView(Category::class, null, 'list_parts_root', $electrical);
+        $nodesByName = [];
+        foreach ($tree[0]->getNodes() as $node) {
+            $nodesByName[$node->getText()] = $node;
+        }
+
+        $this->assertTrue($nodesByName['Electrical']->getState()->getExpanded());
+        $this->assertTrue($nodesByName['Mechanical']->getState()->getExpanded());
+
+        $cablesNode = $nodesByName['Electrical']->getNodes()[0];
+        $this->assertSame('Cables', $cablesNode->getText());
+        $this->assertNull($cablesNode->getState());
+        $this->assertSame('1.5 mm', $cablesNode->getNodes()[0]->getText());
+
+        $fastenersNode = $nodesByName['Mechanical']->getNodes()[0];
+        $this->assertSame('Fasteners', $fastenersNode->getText());
+        $this->assertNull($fastenersNode->getState());
+
+        $this->assertNull($nodesByName['Node 1']->getState());
+
+        $this->em->remove($crossSection);
+        $this->em->remove($cables);
+        $this->em->remove($electrical);
+        $this->em->remove($fasteners);
+        $this->em->remove($mechanical);
+        $this->em->flush();
+    }
+
+    public function testStorageLocationTreeNodesAreNotExpandedByDefault(): void
+    {
+        $tree = $this->service->getTreeView(StorageLocation::class, null, 'list_parts_root');
+
+        $node1 = $tree[0]->getNodes()[0];
+        $this->assertSame('Node 1', $node1->getText());
+        $this->assertNull($node1->getState());
     }
 
     // ----- applyAlphabeticalGrouping -----
