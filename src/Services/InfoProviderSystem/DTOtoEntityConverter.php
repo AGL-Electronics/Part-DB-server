@@ -332,10 +332,7 @@ final class DTOtoEntityConverter
      */
     private function mergeAlternativeNames(AbstractStructuralDBElement $entity, array $names): void
     {
-        $existing = array_values(array_filter(
-            array_map(static fn (string $name): string => trim($name), explode(',', $entity->getAlternativeNames() ?? '')),
-            static fn (string $name): bool => $name !== ''
-        ));
+        $existing = $entity->getAlternativeNames();
         $merged = $existing;
 
         foreach ($names as $name) {
@@ -343,7 +340,7 @@ final class DTOtoEntityConverter
             if ($name === '') {
                 continue;
             }
-            foreach ($existing as $current) {
+            foreach ($merged as $current) {
                 if (strcasecmp($current, $name) === 0) {
                     continue 2;
                 }
@@ -352,7 +349,7 @@ final class DTOtoEntityConverter
         }
 
         if ($merged !== $existing) {
-            $entity->setAlternativeNames(implode(', ', $merged));
+            $entity->setAlternativeNames($merged);
         }
     }
 

@@ -298,7 +298,7 @@ final class DTOtoEntityConverterTest extends WebTestCase
         $this->assertSame('https://www.lapp.com', $manufacturer->getWebsite());
         $this->assertSame('Schulze-Delitzsch-Straße 25, 70565 Stuttgart, Germany', $manufacturer->getAddress());
         $this->assertSame('Industrial cable manufacturer', $manufacturer->getComment());
-        $this->assertStringContainsString('U.I. Lapp GmbH', $manufacturer->getAlternativeNames() ?? '');
+        $this->assertSame(['LAPP', 'Lapp Group', 'U.I. Lapp GmbH'], $manufacturer->getAlternativeNames());
     }
 
     public function testConvertPartDoesNotOverwriteExistingManufacturerFields(): void
@@ -327,7 +327,7 @@ final class DTOtoEntityConverterTest extends WebTestCase
             manufacturer: 'ExistingMfr',
             manufacturer_profile: new ManufacturerProfileDTO(
                 name: 'ExistingMfr',
-                alternative_names: ['Alt Two'],
+                alternative_names: ['alt one', 'Alt Two, Inc.', ' ALT TWO, INC. '],
                 website: 'https://evil.example',
                 address: 'Somewhere else',
             ),
@@ -337,7 +337,6 @@ final class DTOtoEntityConverterTest extends WebTestCase
         $this->assertSame($created->getManufacturer(), $updated->getManufacturer());
         $this->assertSame('https://www.lapp.com', $updated->getManufacturer()->getWebsite());
         $this->assertSame('Stuttgart', $updated->getManufacturer()->getAddress());
-        $this->assertStringContainsString('Alt One', $updated->getManufacturer()->getAlternativeNames() ?? '');
-        $this->assertStringContainsString('Alt Two', $updated->getManufacturer()->getAlternativeNames() ?? '');
+        $this->assertSame(['ExistingMfr', 'Alt One', 'Alt Two, Inc.'], $updated->getManufacturer()->getAlternativeNames());
     }
 }
