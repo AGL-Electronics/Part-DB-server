@@ -18722,5 +18722,65 @@ Buerklin-API Authentication server:
         <target>Uploaded %key% and its manifest.</target>
       </segment>
     </unit>
+    <unit id="ZyKi07d" name="staging.error.invalid_request">
+      <segment state="translated">
+        <source>staging.error.invalid_request</source>
+        <target>Invalid staging request. Check the IDs, required fields, quantity and unit.</target>
+      </segment>
+    </unit>
+    <unit id="vltsDds" name="staging.error.forbidden">
+      <segment state="translated">
+        <source>staging.error.forbidden</source>
+        <target>The API token or its user does not have permission for this operation.</target>
+      </segment>
+    </unit>
+    <unit id="yMBv_S7" name="staging.error.not_found">
+      <segment state="translated">
+        <source>staging.error.not_found</source>
+        <target>The requested record was not found.</target>
+      </segment>
+    </unit>
+    <unit id="cPZ9ETM" name="staging.error.payload_conflict">
+      <segment state="translated">
+        <source>staging.error.payload_conflict</source>
+        <target>This request ID was already used for a different operation or payload.</target>
+      </segment>
+    </unit>
+    <unit id="oBhw2bd" name="staging.error.stale_stock">
+      <segment state="translated">
+        <source>staging.error.stale_stock</source>
+        <target>The source lot moved or its quantity changed. Reload the lot and confirm again.</target>
+      </segment>
+    </unit>
+    <unit id="0M0LDEg" name="staging.error.insufficient_stock">
+      <segment state="translated">
+        <source>staging.error.insufficient_stock</source>
+        <target>The source lot has insufficient stock.</target>
+      </segment>
+    </unit>
+    <unit id="bH5QO3Z" name="staging.error.reserved_stock">
+      <segment state="translated">
+        <source>staging.error.reserved_stock</source>
+        <target>Only unreserved stock can be moved. Check the planned build reservations in Part-DB.</target>
+      </segment>
+    </unit>
+    <unit id="z95_XCd" name="staging.error.invalid_destination">
+      <segment state="translated">
+        <source>staging.error.invalid_destination</source>
+        <target>Choose a different destination that accepts this lot.</target>
+      </segment>
+    </unit>
+    <unit id="hZYufwT" name="staging.error.cycle">
+      <segment state="translated">
+        <source>staging.error.cycle</source>
+        <target>A location cannot be moved under itself or one of its descendants.</target>
+      </segment>
+    </unit>
+    <unit id="UavzqM1" name="staging.error.stale_location">
+      <segment state="translated">
+        <source>staging.error.stale_location</source>
+        <target>The parent location changed. Reload the location and confirm again.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
