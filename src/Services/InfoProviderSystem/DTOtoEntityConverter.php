@@ -114,7 +114,13 @@ final class DTOtoEntityConverter
         $entity->setSupplierProductUrl($dto->product_url ?? '');
 
         $entity->setSupplier($this->getOrCreateEntityNonNull(Supplier::class, $dto->distributor_name));
+        //An orderdetail can only have one price per quantity, so keep the first one (e.g. if multiple currencies are given)
+        $quantities = [];
         foreach ($dto->prices as $price) {
+            if (in_array($price->minimum_discount_amount, $quantities, true)) {
+                continue;
+            }
+            $quantities[] = $price->minimum_discount_amount;
             $entity->addPricedetail($this->convertPrice($price));
         }
 
@@ -326,10 +332,7 @@ final class DTOtoEntityConverter
      */
     private function mergeAlternativeNames(AbstractStructuralDBElement $entity, array $names): void
     {
-        $existing = array_values(array_filter(
-            array_map(static fn (string $name): string => trim($name), explode(',', $entity->getAlternativeNames() ?? '')),
-            static fn (string $name): bool => $name !== ''
-        ));
+        $existing = $entity->getAlternativeNames();
         $merged = $existing;
 
         foreach ($names as $name) {
@@ -337,7 +340,7 @@ final class DTOtoEntityConverter
             if ($name === '') {
                 continue;
             }
-            foreach ($existing as $current) {
+            foreach ($merged as $current) {
                 if (strcasecmp($current, $name) === 0) {
                     continue 2;
                 }
@@ -346,7 +349,7 @@ final class DTOtoEntityConverter
         }
 
         if ($merged !== $existing) {
-            $entity->setAlternativeNames(implode(', ', $merged));
+            $entity->setAlternativeNames($merged);
         }
     }
 

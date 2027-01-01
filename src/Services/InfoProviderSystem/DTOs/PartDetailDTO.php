@@ -60,6 +60,9 @@ use App\State\Mcp\GetInfoProviderPartDetailsProcessor;
 )]
 class PartDetailDTO extends SearchResultDTO
 {
+    /** The URL to the product on the website of the manufacturer */
+    public readonly ?string $manufacturer_product_url;
+
     public function __construct(
         string $provider_key,
         string $provider_id,
@@ -85,12 +88,14 @@ class PartDetailDTO extends SearchResultDTO
         /** The mass of the product in grams */
         public readonly ?float $mass = null,
         /** The URL to the product on the website of the manufacturer */
-        public readonly ?string $manufacturer_product_url = null,
+        ?string $manufacturer_product_url = null,
         /** Measurement unit name used for stock (e.g. Meter for cables) */
         public readonly ?string $part_unit = null,
         /** Optional company details applied when creating/updating the manufacturer record */
         public readonly ?ManufacturerProfileDTO $manufacturer_profile = null,
     ) {
+        $this->manufacturer_product_url = self::sanitizeLink($manufacturer_product_url);
+
         parent::__construct(
             provider_key: $provider_key,
             provider_id: $provider_id,
