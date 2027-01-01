@@ -6314,6 +6314,18 @@ Element 3</target>
         <target>Waluta nadal zawiera szczegóły cenowe. Musisz zmienić ich walutę, aby móc usunąć ten element.</target>
       </segment>
     </unit>
+    <unit id="zOou9bU" name="user.delete.anonymous_not_allowed">
+      <segment state="translated">
+        <source>user.delete.anonymous_not_allowed</source>
+        <target>Anonimowy użytkownik nie może zostać usunięty, ponieważ jest potrzebny do sprawdzania uprawnień niezalogowanych gości.</target>
+      </segment>
+    </unit>
+    <unit id="bILRB0o" name="user.delete.self_not_allowed">
+      <segment state="translated">
+        <source>user.delete.self_not_allowed</source>
+        <target>Nie możesz usunąć własnego konta użytkownika.</target>
+      </segment>
+    </unit>
     <unit id="nak8YJ9" name="entity.delete.must_not_contain_users">
       <segment state="translated">
         <source>entity.delete.must_not_contain_users</source>
@@ -15487,6 +15499,18 @@ Serwer autoryzacji Buerklin API:
         <target>Możesz wyłączyć dostęp w dowolnej chwili w ustawieniach użytkownika.</target>
       </segment>
     </unit>
+    <unit id="WS_iRTc" name="oauth.authorize.redirect_uri">
+      <segment state="translated">
+        <source>oauth.authorize.redirect_uri</source>
+        <target>Po twojej decyzji następuje przekierowanie na poniższy adres. Zezwolenie umożliwia właścicielowi danego adresu dostęp:</target>
+      </segment>
+    </unit>
+    <unit id="iD8abJn" name="oauth.authorize.self_registered_warning">
+      <segment state="translated">
+        <source>oauth.authorize.self_registered_warning</source>
+        <target>Aplikacja zarejestrowała się sama, więc nikt nie sprawdził jej nazwy. Zezwól tylko, jeśli połączenie zostało rozpoczęte przez ciebie i znasz powyższy adres.</target>
+      </segment>
+    </unit>
     <unit id="qfC3t6R" name="oauth.authorize.approve">
       <segment state="translated">
         <source>oauth.authorize.approve</source>
@@ -16921,6 +16945,12 @@ Serwer autoryzacji Buerklin API:
         <target>Konstrukcje nie mogą zostać dodane do wybranej partii części, ponieważ jej ilość jest nieznana lub jej miejsce przechowywania jest pełne. Wybierz inną partię części, lub zezwól na utworzenie nowej.</target>
       </segment>
     </unit>
+    <unit id="gPXY_XU" name="log.undo.missing_data">
+      <segment state="translated">
+        <source>log.undo.missing_data</source>
+        <target>To nie może zostać cofnięte lub przywrócone, ponieważ dziennik nie zawiera wymaganych danych, lub element, od którego to zależy, już nie istnieje.</target>
+      </segment>
+    </unit>
     <unit id="sy83LQE" name="log.undo.blocked_by_reservations">
       <segment state="translated">
         <source>log.undo.blocked_by_reservations</source>
@@ -17267,6 +17297,96 @@ Serwer autoryzacji Buerklin API:
       <segment state="translated">
         <source>perm.custom_views.share</source>
         <target>Udostępnij widoki wszystkim użytkownikom</target>
+      </segment>
+    </unit>
+    <unit id="is8gYTc" name="bool.unknown">
+      <segment state="translated">
+        <source>bool.unknown</source>
+        <target>Nieznane</target>
+      </segment>
+    </unit>
+    <unit id="hOaOSCM" name="update_manager.view_progress">
+      <segment state="translated">
+        <source>update_manager.view_progress</source>
+        <target>Wyświetl postęp</target>
+      </segment>
+    </unit>
+    <unit id="c6kYIQQ" name="update_manager.progress.downgrading">
+      <segment state="translated">
+        <source>update_manager.progress.downgrading</source>
+        <target>Cofanie Part-DB do starszej wersji...</target>
+      </segment>
+    </unit>
+    <unit id="vsmgKMw" name="log.database_updated.failed">
+      <segment state="translated">
+        <source>log.database_updated.failed</source>
+        <target>Niepowodzenie</target>
+      </segment>
+    </unit>
+    <unit id="d_NAU3l" name="log.database_updated.failure">
+      <segment state="translated">
+        <source>log.database_updated.failure</source>
+        <target>Niepowodzenie</target>
+      </segment>
+    </unit>
+    <unit id="GcQrTTE" name="log.database_updated.old_version">
+      <segment state="translated">
+        <source>log.database_updated.old_version</source>
+        <target>Poprzednia wersja</target>
+      </segment>
+    </unit>
+    <unit id="JJF47vK" name="log.database_updated.new_version">
+      <segment state="translated">
+        <source>log.database_updated.new_version</source>
+        <target>Nowa wersja</target>
+      </segment>
+    </unit>
+    <unit id="TUlTAdc" name="log.instock_changed.withdrawal">
+      <segment state="translated">
+        <source>log.instock_changed.withdrawal</source>
+        <target>Pobrano materiały</target>
+      </segment>
+    </unit>
+    <unit id="fudLr8A" name="log.instock_changed.added">
+      <segment state="translated">
+        <source>log.instock_changed.added</source>
+        <target>Dodano materiały</target>
+      </segment>
+    </unit>
+    <unit id="dqwcFHR" name="log.delete.success">
+      <segment state="translated">
+        <source>log.delete.success</source>
+        <target>Pomyślnie usunięto wpis dziennika.</target>
+      </segment>
+    </unit>
+    <unit id="Xiz_TaC" name="part.table.actions.no_params_given">
+      <segment state="translated">
+        <source>part.table.actions.no_params_given</source>
+        <target>Nie wybrano żadnej akcji lub żadnego elementu.</target>
+      </segment>
+    </unit>
+    <unit id="t0de4Zp" name="user.2fa_needed.flash">
+      <segment state="translated">
+        <source>user.2fa_needed.flash</source>
+        <target>Twoja grupa wymaga weryfikacji dwuetapowej! Ustaw metodę weryfikacji dwuetapowej.</target>
+      </segment>
+    </unit>
+    <unit id="d3wyPAZ" name="filter.text_constraint.operator">
+      <segment state="translated">
+        <source>filter.text_constraint.operator</source>
+        <target>Operator</target>
+      </segment>
+    </unit>
+    <unit id="dvUAZxT" name="filter.number_constraint.operator">
+      <segment state="translated">
+        <source>filter.number_constraint.operator</source>
+        <target>Operator</target>
+      </segment>
+    </unit>
+    <unit id="o7RlsBs" name="filter.datetime_constraint.operator">
+      <segment state="translated">
+        <source>filter.datetime_constraint.operator</source>
+        <target>Operator</target>
       </segment>
     </unit>
   </file>
