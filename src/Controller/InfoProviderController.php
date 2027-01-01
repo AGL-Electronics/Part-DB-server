@@ -23,6 +23,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Services\InfoProviderSystem\ProviderErrorMessage;
 use App\Entity\Parts\Part;
 use App\Exceptions\OAuthReconnectRequiredException;
 use App\Services\OAuth\OAuthTokenManager;
@@ -94,6 +95,8 @@ class InfoProviderController extends  AbstractController
     {
         $this->denyAccessUnlessGranted('@config.change_system_settings');
         $this->denyAccessUnlessGranted('@info_providers.create_parts');
+        //The form contains the stored API secrets in plaintext, so API tokens must not be able to access it
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY_IN_BROWSER');
 
         $providerInstance = $this->providerRegistry->getProviderByKey($provider);
         $settingsClass = $providerInstance->getProviderInfo()->settingsClass ?? throw new \LogicException('Provider ' . $provider . ' does not have a settings class defined');
@@ -199,7 +202,7 @@ class InfoProviderController extends  AbstractController
                 ]);
             } catch (ClientException $e) {
                 $this->addFlash('error', t('info_providers.search.error.client_exception'));
-                $this->addFlash('error',$e->getMessage());
+                $this->addFlash('error', ProviderErrorMessage::fromException($e));
                 //Log the exception
                 $exceptionLogger->error('Error during info provider search: ' . $e->getMessage(), ['exception' => $e]);
             } catch (ServerException $e) {
@@ -268,7 +271,7 @@ class InfoProviderController extends  AbstractController
                 ]);
             } catch (ClientException $e) {
                 $this->addFlash('error', t('info_providers.search.error.client_exception'));
-                $this->addFlash('error', $e->getMessage());
+                $this->addFlash('error', ProviderErrorMessage::fromException($e));
                 $exceptionLogger->error('Error during direct info provider access: ' . $e->getMessage(), ['exception' => $e]);
             } catch (OAuthReconnectRequiredException $e) {
                 $this->addFlash('error', t('info_providers.search.error.oauth_reconnect', ['%provider%' => $e->getProviderName()]));
